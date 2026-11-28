@@ -60,12 +60,12 @@ export default function BiotechFooter() {
             </li>
             <li>
               <Link href="/services/custom-monoclonal-antibody-development" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-2">
-                <i className="fas fa-angle-right text-[0.7em]"></i> Custom Monoclonal Antibody (Hybridoma)
+                <i className="fas fa-angle-right text-[0.7em]"></i> Custom Rabbit Monoclonal (Single B-Cell)
               </Link>
             </li>
             <li>
               <Link href="/services/custom-polyclonal-antibody-production" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-2">
-                <i className="fas fa-angle-right text-[0.7em]"></i> Custom Polyclonal Antibody (Rabbit/Mouse)
+                <i className="fas fa-angle-right text-[0.7em]"></i> Custom Rabbit Polyclonal (45-Day Express)
               </Link>
             </li>
             <li>

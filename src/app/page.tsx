@@ -4,22 +4,31 @@ import { BIOTECH_PRODUCTS } from '@/data/products';
 import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
-  title: 'Custom Monoclonal Antibody Development & Bulk IVD Antigen Supplier India | SMD Life Sciences',
-  description: 'Bangalore CDMO & bulk IVD antigen supplier in India: Custom monoclonal antibody development, hybridoma screening, bulk antibody production, and >95% pure recombinant & native antigens (HIV, Syphilis, Dengue NS1, Cytokines). Request 1mg–5mg evaluation samples & Lot CoA.',
+  title: 'IVD Raw Materials & Diagnostic Antibody Manufacturer India | Recombinant Antigens & Custom mAbs | SMD Life Sciences',
+  description: 'Bangalore manufacturer & bulk supplier of IVD raw materials, recombinant antigens (HIV, Syphilis, Dengue NS1, Cytokines, Enzymes), and custom monoclonal/rabbit antibodies. 1mg–5mg evaluation vials with Lot CoA, 24–48h express cold-chain across India. Direct domestic pricing vs 4-week import delays.',
   keywords: [
-    'custom monoclonal antibody development',
-    'custom monoclonal antibody production service',
+    'In Vitro Diagnostics (IVD)',
+    'IVD Raw Materials',
+    'IVD Reagent Development',
+    'Diagnostic Antigens',
+    'Recombinant Antigens',
+    'Monoclonal Antibodies',
+    'Polyclonal Antibodies',
+    'Custom Antibody Development',
+    'Custom Antigen Development',
+    'custom rabbit antibody production',
+    'custom rabbit monoclonal antibodies',
     'bulk ivd antigen supplier',
     'diagnostic antibody supplier india',
     'hiv recombinant antigen supplier india',
     'syphilis recombinant antigen supplier',
-    'native antigens supplier india',
     'dengue ns1 antibody supplier india',
+    'colloidal gold conjugation',
     'bulk antibody manufacturing bangalore',
-    'hybridoma development service india',
-    'recombinant antibody supplier india',
-    'buy IVD raw materials India',
-    'PVBSP101 recombinant antigen'
+    'IVD raw material suppliers in India',
+    'diagnostic antibody manufacturers in India',
+    'recombinant antigen manufacturers in India',
+    'Pentavalent Bio Sciences'
   ],
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in',
