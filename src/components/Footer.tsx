@@ -163,9 +163,24 @@ export default function BiotechFooter() {
 
       {/* Bottom Bar */}
       <div className="max-w-[1400px] mx-auto px-5 lg:px-8 border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-slate-500 text-xs sm:text-sm text-center md:text-left">
-          &copy; {new Date().getFullYear()} SMD MEDICARE &ndash; Life Sciences &amp; Diagnostic Solutions Division. All Rights Reserved.
-        </p>
+        <div className="flex flex-col items-center md:items-start gap-1">
+          <p className="text-slate-500 text-xs sm:text-sm text-center md:text-left">
+            &copy; {new Date().getFullYear()} SMD MEDICARE &ndash; Life Sciences &amp; Diagnostic Solutions Division. All Rights Reserved.
+          </p>
+          <p className="text-xs text-slate-500 text-center md:text-left">
+            Designed, Engineered &amp; Powered by{' '}
+            <a 
+              href="https://www.jayanticybernetics.in/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              title="Jayanti Cybernetics - Custom Software & Web Development Company in India"
+              aria-label="Engineered by Jayanti Cybernetics"
+              className="hover:text-orange-400 font-semibold text-slate-400 transition-colors"
+            >
+              Jayanti Cybernetics
+            </a>
+          </p>
+        </div>
         <ul className="flex flex-wrap gap-4 text-xs sm:text-sm text-slate-300">
           <li><Link href="/about" className="hover:text-orange-400 transition-colors">About Us</Link></li>
           <li><Link href="/contact" className="hover:text-orange-400 transition-colors">Contact</Link></li>

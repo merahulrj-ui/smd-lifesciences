@@ -55,6 +55,81 @@ export async function generateStaticParams() {
   }));
 }
 
+function parseMarkdownToHtml(md: string): string {
+  if (!md) return '';
+
+  let html = md;
+
+  // 1. Tables: Parse markdown tables
+  html = html.replace(/((?:^|\n)\|[^\n]+\|\r?\n\|[-:\s|]+\|\r?\n(?:\|[^\n]+\|\r?\n?)+)/g, (match) => {
+    const lines = match.trim().split(/\r?\n/);
+    if (lines.length < 3) return match;
+    
+    const headers = lines[0].split('|').slice(1, -1).map(h => h.trim());
+    const rows = lines.slice(2).map(line => line.split('|').slice(1, -1).map(c => c.trim()));
+    
+    let tableHtml = '<div class="overflow-x-auto my-6"><table class="min-w-full divide-y divide-slate-200 border border-slate-200 text-xs sm:text-sm bg-white rounded-xl shadow-xs">';
+    tableHtml += '<thead class="bg-slate-100 text-slate-800 font-bold uppercase tracking-wider text-[11px]"><tr class="divide-x divide-slate-200">';
+    headers.forEach(h => {
+      tableHtml += `<th class="px-4 py-3 text-left font-bold">${h}</th>`;
+    });
+    tableHtml += '</tr></thead><tbody class="divide-y divide-slate-200 text-slate-700">';
+    rows.forEach((row, rIdx) => {
+      const bg = rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+      tableHtml += `<tr class="${bg} hover:bg-slate-100/60 transition-colors divide-x divide-slate-200">`;
+      row.forEach(cell => {
+        tableHtml += `<td class="px-4 py-3 leading-relaxed">${cell}</td>`;
+      });
+      tableHtml += '</tr>';
+    });
+    tableHtml += '</tbody></table></div>';
+    return '\n\n' + tableHtml + '\n\n';
+  });
+
+  // 2. Blockquotes
+  html = html.replace(/^>\s*(.+)$/gm, '<blockquote class="my-6 p-4 rounded-xl border-l-4 border-amber-500 bg-amber-50/70 text-amber-950 text-sm sm:text-base leading-relaxed italic">$1</blockquote>');
+
+  // 3. Headings
+  html = html.replace(/^#### (.*$)/gim, '<h4 class="text-base font-bold text-slate-900 mt-6 mb-2 tracking-tight">$1</h4>');
+  html = html.replace(/^### (.*$)/gim, '<h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-8 mb-3 tracking-tight">$1</h3>');
+  html = html.replace(/^## (.*$)/gim, '<h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200 tracking-tight">$1</h2>');
+  html = html.replace(/^# (.*$)/gim, '<h1 class="text-2xl sm:text-4xl font-extrabold text-slate-950 mt-6 mb-6 tracking-tight leading-tight">$1</h1>');
+
+  // 4. Horizontal Rule
+  html = html.replace(/^---$/gm, '<hr class="my-8 border-slate-200" />');
+
+  // 5. Code blocks
+  html = html.replace(/```([\s\S]*?)```/g, '<pre class="my-6 p-4 bg-slate-900 text-slate-100 rounded-xl overflow-x-auto text-xs leading-relaxed font-mono"><code>$1</code></pre>');
+
+  // 6. Inline formatting
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  html = html.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-slate-100 text-amber-800 text-xs font-mono font-medium">$1</code>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-amber-600 hover:text-amber-700 font-semibold underline underline-offset-2">$1</a>');
+
+  // 7. Unordered Lists
+  html = html.replace(/^\s*[-*]\s+(.*)$/gm, '<li class="ml-4 list-disc text-slate-700 mb-1.5 leading-relaxed">$1</li>');
+  html = html.replace(/(<li[\s\S]*?<\/li>)+/g, '<ul class="my-4 pl-2 space-y-1">$&</ul>');
+
+  // 8. Ordered Lists
+  html = html.replace(/^\s*\d+\.\s+(.*)$/gm, '<li class="ml-4 list-decimal text-slate-700 mb-1.5 leading-relaxed">$1</li>');
+
+  // 9. Paragraphs
+  const blocks = html.split(/\n{2,}/);
+  html = blocks.map(b => {
+    const trimmed = b.trim();
+    if (!trimmed) return '';
+    if (trimmed.startsWith('<h') || trimmed.startsWith('<table') || trimmed.startsWith('<div') || 
+        trimmed.startsWith('<blockquote') || trimmed.startsWith('<hr') || trimmed.startsWith('<pre') ||
+        trimmed.startsWith('<ul') || trimmed.startsWith('<ol') || trimmed.startsWith('<li')) {
+      return trimmed;
+    }
+    return `<p class="mb-4 text-slate-700 leading-relaxed text-base">${trimmed}</p>`;
+  }).join('\n\n');
+
+  return html;
+}
+
 export default async function BiotechInsightDetailPage({ params }: Props) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
@@ -115,10 +190,11 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
     } catch (e) {
       // plain HTML
     }
+    const htmlContent = parseMarkdownToHtml(article.content);
     return (
       <div 
-        className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-base"
-        dangerouslySetInnerHTML={{ __html: article.content }} 
+        className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-base overflow-x-auto"
+        dangerouslySetInnerHTML={{ __html: htmlContent }} 
       />
     );
   };

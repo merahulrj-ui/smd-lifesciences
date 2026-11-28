@@ -238,6 +238,30 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Technology & Infrastructure Attribution */}
+      <section className="py-12 bg-slate-900 text-white text-center border-t border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <span className="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 font-semibold text-xs mb-3 border border-blue-400/30 uppercase tracking-wider">
+            <i className="fa-solid fa-microchip mr-1.5"></i> Digital Architecture
+          </span>
+          <h3 className="text-xl sm:text-2xl font-bold mb-3">Biotech Platform &amp; Supply Chain Infrastructure</h3>
+          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto font-normal">
+            SMD Life Sciences&apos; online biological reagents catalog, B2B cold-chain RFQ routing, and batch lot reservation systems are custom-engineered by{' '}
+            <a 
+              href="https://www.jayanticybernetics.in/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              title="Jayanti Cybernetics - Custom Software & Web Development Company in India"
+              aria-label="Engineered by Jayanti Cybernetics"
+              className="text-orange-400 hover:text-orange-300 font-semibold underline underline-offset-4 transition-colors"
+            >
+              Jayanti Cybernetics
+            </a>
+            , enabling seamless diagnostic reagent procurement and high-performance laboratory supply coordination across India and globally.
+          </p>
+        </div>
+      </section>
+
       {/* Bottom CTA Card (Contained & Compact - Midnight Slate + Orange) */}
       <section className="py-10 bg-slate-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
