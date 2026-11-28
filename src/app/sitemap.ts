@@ -77,6 +77,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${BASE_URL}/services/antibody-conjugation-and-biolabelling`,
+      lastModified: LAST_MODIFIED_CORE,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${BASE_URL}/shipping-policy`,
       lastModified: LAST_MODIFIED_CORE,
       changeFrequency: 'monthly',

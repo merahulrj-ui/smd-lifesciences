@@ -3,12 +3,17 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Custom Monoclonal Antibody Development & Bulk Production India | SMD Life Sciences',
-  description: 'Full-cycle custom monoclonal antibody development and bulk antibody production for IVD test kit manufacturers and biopharma. Target immunization, hybridoma screening, VH/VL sequencing, and bioreactor scale-up in Bangalore.',
+  title: 'IVD Reagent Development & Custom Biologics Services India | Antibodies, Antigens & Bioconjugation | SMD Life Sciences',
+  description: 'Bangalore CDMO for custom monoclonal & polyclonal antibody development, 40nm colloidal gold bioconjugation, HRP/Biotin labelling, and recombinant antigen production for IVD test kit manufacturers. 24–48h express cold-chain across India.',
   keywords: [
     'custom monoclonal antibody development',
     'custom monoclonal antibody production service',
     'custom mAb development services bangalore',
+    'antibody conjugation services india',
+    'custom bioconjugation services',
+    'colloidal gold conjugation for rapid diagnostic tests',
+    'HRP antibody conjugation service',
+    'biotinylation services india',
     'hybridoma antibody development service india',
     'bulk antibody contract manufacturing',
     'recombinant antibody expression service',
@@ -267,7 +272,7 @@ export default function BiotechServicesPage() {
             <p className="text-xs text-slate-500 max-w-md">Detailed milestone timelines, screening criteria, and guaranteed deliverables for kit manufacturers.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             <Link 
               href="/services/custom-monoclonal-antibody-development"
               className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-orange-500 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
@@ -312,6 +317,30 @@ export default function BiotechServicesPage() {
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-600">
                 <span>View Polyclonal Options &amp; Yields</span>
+                <i className="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </Link>
+
+            <Link 
+              href="/services/antibody-conjugation-and-biolabelling"
+              className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-md">
+                    Gold, HRP &amp; Biotin
+                  </span>
+                  <span className="text-xs font-semibold text-slate-500">3–7 Days</span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors mb-2">
+                  Antibody Conjugation &amp; Biolabelling &rarr;
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  40nm colloidal gold sol for rapid test cassettes, high-activity HRP/ALP for ELISA kits, NHS-PEG4-biotinylation, and magnetic bead immobilization.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-600">
+                <span>View Conjugation Chemistries</span>
                 <i className="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
               </div>
             </Link>

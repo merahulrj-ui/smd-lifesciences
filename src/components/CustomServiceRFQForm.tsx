@@ -236,6 +236,8 @@ export default function CustomServiceRFQForm() {
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition-colors appearance-none cursor-pointer"
               >
                 <option value="Custom Monoclonal Antibody (Hybridoma)">Custom Monoclonal Antibody (Hybridoma)</option>
+                <option value="Custom Polyclonal Antibody Production (Rabbit/Rodent)">Custom Polyclonal Antibody Production (Rabbit/Rodent)</option>
+                <option value="Antibody Conjugation & Biolabelling (Gold / HRP / Biotin / Beads)">Antibody Conjugation &amp; Biolabelling (Gold / HRP / Biotin / Beads)</option>
                 <option value="Recombinant Protein Expression & Purification">Recombinant Protein Expression &amp; Purification</option>
                 <option value="Colloidal Gold Bioconjugation">Colloidal Gold Bioconjugation</option>
                 <option value="Matched Pair Lateral Flow Optimization">Matched Pair Lateral Flow Optimization</option>
