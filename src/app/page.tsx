@@ -138,24 +138,9 @@ export default function BiotechHomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
-      {/* Top Breadcrumb & Status Bar */}
-      <div className="bg-slate-50 border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs">
-          <div className="flex items-center space-x-2 text-slate-500">
-            <Link href="/" className="hover:text-[#064e3b] transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-slate-900 font-semibold">Custom mAb CDMO &amp; Bulk IVD Antigen Supplier India</span>
-          </div>
-          <div className="hidden sm:flex items-center space-x-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#064e3b] border border-emerald-200/80">
-              Institutional Manufacturer Division
-            </span>
-          </div>
-        </div>
-      </div>
 
       {/* Hero Section (Modern Swiss Biotech with Midnight Slate + Electric Orange) */}
-      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200/80 py-12 lg:py-16">
+      <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200/80 py-10 lg:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
