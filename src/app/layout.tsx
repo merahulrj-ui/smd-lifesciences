@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import MobileDrawer from "@/components/MobileDrawer";
 import BottomNav from "@/components/BottomNav";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import FloatingHospitalStore from "@/components/FloatingHospitalStore";
 import SearchModal from "@/components/SearchModal";
 import FontAwesomeLoader from "@/components/FontAwesomeLoader";
 import { UIProvider } from "@/context/UIContext";
@@ -232,6 +233,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <FloatingWhatsApp />
+          <FloatingHospitalStore />
           <BottomNav />
         </UIProvider>
       </body>

@@ -23,7 +23,7 @@ export default function Navbar() {
   };
 
   const getNavLinkClass = (active: boolean) =>
-    `relative text-[0.95rem] font-medium px-3.5 py-2 transition-colors ${
+    `relative text-[0.95rem] font-medium px-3.5 py-2 transition-colors whitespace-nowrap ${
       active 
         ? 'text-blue-600 after:absolute after:bottom-[-6px] after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-blue-600 after:rounded-full font-bold' 
         : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-lg'
@@ -102,27 +102,18 @@ export default function Navbar() {
             CDMO Services
           </Link>
           <Link href="/about" className={getNavLinkClass(pathname === '/about')}>
-            About Us
+            About
           </Link>
           <Link href="/contact" className={getNavLinkClass(pathname === '/contact')}>
             Contact
           </Link>
         </nav>
 
-        {/* Far Right: Blue Pill Action Button & Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-3 ml-4 shrink-0">
-          <a 
-            href="https://www.smdmedicare.in"
-            className="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-[0.9rem] px-5 py-2.5 rounded-full transition-all shadow-sm hover:shadow-md"
-          >
-            <i className="fas fa-hospital text-sm"></i>
-            <span>Hospital Store &rarr;</span>
-          </a>
-
-          {/* Mobile Hamburger Toggle */}
+        {/* Mobile Hamburger Toggle */}
+        <div className="flex items-center lg:hidden ml-4 shrink-0">
           <button 
             onClick={() => setMobileDrawerOpen(true)}
-            className="lg:hidden text-slate-700 hover:text-blue-600 p-2 text-2xl cursor-pointer transition-colors flex items-center justify-center"
+            className="text-slate-700 hover:text-blue-600 p-2 text-2xl cursor-pointer transition-colors flex items-center justify-center"
             aria-label="Open Navigation Drawer"
           >
             <i className="fas fa-bars"></i>

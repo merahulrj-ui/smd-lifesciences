@@ -150,7 +150,7 @@ export default function MobileDrawer() {
                 className={getDrawerLinkClass(pathname === '/about')}
               >
                 <i className="fas fa-building w-5 text-center text-blue-600"></i>
-                <span>About Us</span>
+                <span>About</span>
               </Link>
             </li>
 
