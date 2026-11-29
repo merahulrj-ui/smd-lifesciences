@@ -33,19 +33,44 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Dynamic Reagent Categorization for Maximum B2B Search Query Matching & CTR
   let reagentRole = 'IVD Raw Material';
   const lowerName = product.name.toLowerCase();
+  const lowerTarget = (product.target || '').toLowerCase();
   
-  if (product.code === 'PVBSP5005' || lowerName.includes('anti-mouse igg') || lowerName.includes('control line')) {
-    reagentRole = 'Lateral Flow Control Line (C-Line) Reagent';
+  if (product.code === 'PVBSP5005' || lowerName.includes('anti-mouse igg') || lowerName.includes('control line') || product.code.startsWith('PVBSP500')) {
+    reagentRole = 'Lateral Flow Procedural Control Line (C-Line) Reagent';
+  } else if (lowerTarget.includes('typhoid') || lowerName.includes('typhoid') || lowerTarget.includes('salmonella')) {
+    reagentRole = lowerName.includes('coat') ? 'Typhoid Rapid Test Solid-Phase Capture Antigen' : 'Typhoid Diagnostic Detector Reagent';
+  } else if (lowerTarget.includes('leptospira')) {
+    reagentRole = lowerName.includes('coat') ? 'Leptospirosis LipL32 Outer Membrane Capture Antigen' : 'Leptospira Gold Detector Reagent';
+  } else if (lowerTarget.includes('scrub') || lowerTarget.includes('tsutsugamushi')) {
+    reagentRole = lowerName.includes('coat') ? 'Scrub Typhus 56-kDa TSA Recombinant Capture Antigen' : 'Scrub Typhus Coupling Detector Reagent';
+  } else if (lowerTarget.includes('syphilis') || lowerName.includes('syphilis')) {
+    reagentRole = lowerName.includes('coat') ? 'Syphilis TP47/TP17 Treponemal Membrane Capture Antigen' : 'Syphilis Coupling Detector Reagent';
+  } else if (lowerTarget.includes('chikungunya') || lowerName.includes('chikungunya')) {
+    reagentRole = lowerName.includes('coat') ? 'Chikungunya E1/E2 Envelope Recombinant Capture Antigen' : 'Chikungunya Detector Coupling Reagent';
+  } else if (lowerName.includes('influenza a') || product.code.startsWith('PVBSP16')) {
+    reagentRole = lowerName.includes('coat') ? 'Influenza A NP High-Affinity Capture Monoclonal' : (lowerName.includes('control') ? 'Influenza A NP Calibrator Antigen' : 'Influenza A NP Detector Monoclonal Conjugate');
+  } else if (lowerName.includes('influenza b') || product.code.startsWith('PVBSP17')) {
+    reagentRole = lowerName.includes('coat') ? 'Influenza B NP High-Affinity Capture Monoclonal' : (lowerName.includes('control') ? 'Influenza B NP Calibrator Antigen' : 'Influenza B NP Detector Monoclonal Conjugate');
+  } else if (lowerTarget.includes('fertility') || lowerTarget.includes('pregnancy') || lowerName.includes('hcg')) {
+    reagentRole = lowerName.includes('coat') ? 'Anti-hCG Beta-Specific Monoclonal Capture Antibody' : 'Anti-hCG Gold Detector Monoclonal Conjugate';
+  } else if (lowerTarget.includes('malaria') || lowerTarget.includes('hrp') || lowerTarget.includes('pldh')) {
+    reagentRole = lowerName.includes('coat') ? 'Malaria Rapid Test Capture Reagent (Pf/Pv)' : 'Malaria Colloidal Gold Detector Conjugate';
+  } else if (lowerTarget.includes('dengue')) {
+    reagentRole = lowerName.includes('coat') ? 'Dengue NS1 Pan-Serotype Capture Monoclonal' : 'Dengue NS1 Gold Detector Monoclonal Conjugate';
+  } else if (lowerTarget.includes('troponin') || lowerTarget.includes('cardiac')) {
+    reagentRole = lowerName.includes('coat') ? 'Cardiac Troponin I/T Capture Monoclonal (AMI)' : 'Cardiac Troponin I/T High-Sensitivity Detector Conjugate';
+  } else if (lowerTarget.includes('hiv')) {
+    reagentRole = lowerName.includes('coat') ? 'HIV 4th Gen Diagnostic Capture Reagent' : 'HIV Diagnostic Detector Reagent';
+  } else if (lowerTarget.includes('hepatitis') || lowerTarget.includes('hbsag') || lowerTarget.includes('hcv')) {
+    reagentRole = lowerName.includes('coat') ? 'Blood Bank Transfusion Screening Capture Reagent' : 'Hepatitis Detector Conjugate Reagent';
+  } else if (product.category === 'Enzymes') {
+    reagentRole = 'Biopharma LC-MS & Peptide Mapping Enzyme';
+  } else if (product.category === 'Cytokines') {
+    reagentRole = 'Bioactive Recombinant Cytokine Protein';
   } else if (lowerName.includes('coat') || lowerName.includes('capture')) {
     reagentRole = 'Lateral Flow & ELISA Matched Pair (Capture Coat)';
   } else if (lowerName.includes('coupling') || lowerName.includes('conjugate') || lowerName.includes('detector')) {
     reagentRole = 'Lateral Flow & ELISA Matched Pair (Detector Conjugate)';
-  } else if (product.category === 'Enzymes') {
-    reagentRole = 'Biopharma Protein Characterization Enzyme';
-  } else if (product.category === 'Cytokines') {
-    reagentRole = 'Bioactive Recombinant Cytokine Protein';
-  } else if (product.category === 'Cardiac Markers') {
-    reagentRole = 'Cardiac Marker Reagent (cTnI/cTnT)';
   } else if (product.category === 'Infectious Diseases') {
     reagentRole = 'Rapid Test & ELISA Diagnostic Reagent';
   }

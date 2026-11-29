@@ -147,11 +147,25 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
   // Related Biotech Insights (100% static SSG)
   const relatedInsights = STATIC_INSIGHTS.filter((s) => s.slug !== cleanSlug).slice(0, 6);
 
-  // Dynamically match Biotech Products mentioned in the article content (e.g., PVBSP112), fallback to top catalog items
-  const mentionedCodes = Array.from(new Set((article.content?.match(/PVBSP\d{3}/gi) || []).map((c: string) => c.toUpperCase())));
-  const matchedFromArticle = BIOTECH_PRODUCTS.filter((p) => mentionedCodes.includes(p.code.toUpperCase()));
-  const fallbackProducts = BIOTECH_PRODUCTS.filter((p) => !mentionedCodes.includes(p.code.toUpperCase()));
-  const sampleReagents = [...matchedFromArticle, ...fallbackProducts].slice(0, 6);
+  // Dynamically match Biotech Products mentioned in the article content or relevant to its target topic
+  const mentionedCodes = Array.from(new Set((article.content?.match(/PVBSP\d{2,5}/gi) || []).map((c: string) => c.toUpperCase())));
+  
+  // Topic-specific reagent matching for maximum contextual internal linking
+  const articleKeywords = (article.title + ' ' + (article.excerpt || '') + ' ' + (article.content || '').slice(0, 4000)).toLowerCase();
+  
+  const topicMatched = BIOTECH_PRODUCTS.filter((p) => {
+    if (mentionedCodes.includes(p.code.toUpperCase())) return true;
+    const target = (p.target || '').toLowerCase();
+    if (target && target.length >= 4 && articleKeywords.includes(target)) return true;
+    if (article.category === 'molecular-diagnostics' && (p.target === 'Control Line / Calibrator' || p.applications.toLowerCase().includes('lateral flow'))) return true;
+    if (article.category === 'immunology' && (p.applications.toLowerCase().includes('elisa') || p.applications.toLowerCase().includes('conjugation'))) return true;
+    if (article.category === 'biopharma' && (p.category === 'Enzymes' || p.category === 'Cytokines')) return true;
+    return false;
+  });
+
+  const matchedFromArticle = topicMatched;
+  const fallbackProducts = BIOTECH_PRODUCTS.filter((p) => !matchedFromArticle.some((m) => m.code === p.code));
+  const sampleReagents = [...matchedFromArticle, ...fallbackProducts].slice(0, 8);
 
   const formatDate = (dateString?: string) => {
     const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
@@ -493,6 +507,60 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
 
           </aside>
         </div>
+
+        {/* Full-Width Section: Protocol-Validated Diagnostic Reagents & Matched Pairs */}
+        {sampleReagents.length > 0 && (
+          <section className="mt-14 pt-10 border-t border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-orange-600 block mb-1">
+                  Validated Reagents &bull; Bangalore Cleanroom Manufacturing
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Certified Diagnostic Reagents &amp; Matched Pairs for this Protocol
+                </h2>
+              </div>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-50 border border-orange-200 hover:border-orange-500 text-xs font-bold text-orange-700 hover:text-orange-900 transition-all self-start sm:self-auto"
+              >
+                Browse All 70 Reagents &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {sampleReagents.map((reagent) => (
+                <Link
+                  key={reagent.code}
+                  href={`/products/${reagent.code}`}
+                  className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-orange-400 hover:shadow-md transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs mb-2">
+                      <span className="font-mono text-xs font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        {reagent.code}
+                      </span>
+                      <span className="text-[11px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-semibold">
+                        {reagent.purity}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug mb-1">
+                      {reagent.name}
+                    </h3>
+                    <p className="text-xs text-slate-500 line-clamp-2 mb-3">
+                      Target: <span className="font-medium text-slate-700">{reagent.target}</span> &bull; {reagent.applications}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="font-bold text-orange-600 group-hover:text-orange-700 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      View Datasheet &rarr;
+                    </span>
+                    <span className="text-[10px] text-slate-400">1mg Sample / Bulk</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Full-Width Bottom Section: Related Technical Whitepapers & SOPs Grid */}
         {relatedInsights.length > 0 && (

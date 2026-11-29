@@ -294,7 +294,439 @@ export function getProductDeepInfo(product: BiotechProduct): ProductDeepInfo {
     };
   }
 
-  // 7. Generic High-Performance Reagent (Enzymes, Control Antibodies, Vector-Borne, etc.)
+  // 7. Syphilis (Treponema pallidum TP47, TP17, TP15)
+  if (targetLower.includes('syphilis') || nameLower.includes('syphilis') || targetLower.includes('treponema')) {
+    return {
+      mechanism: `Recombinant multi-epitope Treponema pallidum chimera comprising immunodominant membrane lipoproteins TP47 and TP17. Specifically engineered for treponemal serology screening to capture diagnostic IgG and IgM antibodies. Exhibits sub-nanomolar binding affinity without cross-reactivity to non-pathogenic commensal spirochetes (Borrelia burgdorferi, Treponema denticola) or rheumatologic autoantibodies.`,
+      dispensingSop: {
+        membraneCoating: isAntigen 
+          ? `0.9 - 1.3 mg/mL in 20 mM Sodium Phosphate Buffer (pH 7.4 ± 0.1), 0.05% Trehalose dispensed at 1.0 µL/cm`
+          : `1.0 - 1.4 mg/mL in 10 mM PBS (pH 7.4) dispensed at 1.0 µL/cm via BioDot dispensing system`,
+        goldConjugation: `Titrate 40nm colloidal gold to pH 8.0 - 8.3 with 0.1M K2CO3. Conjugate at 9 - 11 µg antigen/mL gold sol (OD520 = 1.0). Stabilize with 10% BSA (0.5% final).`,
+        blockingBuffer: `0.8% Bovine Serum Albumin (BSA, protease-free) + 0.1% Tween-20 + 2% Sucrose in 10 mM Phosphate Buffer (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 3 hours under relative humidity < 18% in controlled cleanroom drying chambers.`
+      },
+      pairingMatrix: {
+        recommendedRole: isAntigen ? (product.format.toLowerCase().includes('coat') ? 'Capture Test Line (Nitrocellulose Membrane)' : 'Colloidal Gold Detector Conjugate') : 'Assay Component',
+        matchedPairCode: product.code === 'PVBSP301' ? 'PVBSP302' : 'PVBSP301',
+        matchedPairName: product.code === 'PVBSP301' ? 'Syphilis Treponema pallidum Coupling Antigen' : 'Syphilis Recombinant Antigen (Coat)',
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL) or Protein A'
+      },
+      performance: {
+        analyticalSensitivity: '< 0.5 mIU/mL (benchmarked against WHO International Syphilis Reference Standard)',
+        clinicalSpecificity: '> 99.7% against blood bank volunteer donor specimens and autoimmune panels',
+        lotToLotCv: '< 3.6% across 3 industrial production lots',
+        regulatoryStandard: 'WHO Treponemal RDT Performance Standards & CDSCO MDR 2017 Class C'
+      },
+      faqs: [
+        {
+          question: `How does ${product.code} compare to traditional RPR and VDRL non-treponemal tests?`,
+          answer: `${product.code} targets specific treponemal membrane proteins (TP47/TP17), eliminating non-specific false positives common with cardiolipin/lecithin based RPR/VDRL assays in autoimmune, pregnant, or elderly patient samples.`
+        },
+        {
+          question: `What is the optimal membrane dispensing buffer for ${product.code}?`,
+          answer: `We recommend 20 mM Sodium Phosphate Buffer (pH 7.4) with 0.05% Trehalose and 0.05% Sodium Azide. Amine-containing buffers such as Tris must be avoided during passive adsorption on nitrocellulose.`
+        },
+        {
+          question: `Is ${product.code} validated for both whole blood and serum specimens?`,
+          answer: `Yes. Formulated with high surfactant tolerance, ensuring smooth sample migration without hemolysis interference across capillary whole blood, EDTA plasma, and serum.`
+        },
+        {
+          question: `What bulk batch volumes are available for rapid test manufacturers?`,
+          answer: `Standard commercial supply ranges from 10mg to 500mg batch lots with locked lot reservation for high-volume diagnostic manufacturing contracts.`
+        }
+      ]
+    };
+  }
+
+  // 8. Chikungunya Virus (CHIKV E1/E2 Envelope)
+  if (targetLower.includes('chikungunya') || nameLower.includes('chikungunya') || targetLower.includes('chikv')) {
+    return {
+      mechanism: `Recombinant envelope glycoprotein E1/E2 chimera displaying conformational epitopes specific to Chikungunya virus. Designed for early acute and convalescent IgM/IgG lateral flow cassette differentiation without cross-reactivity with Dengue, Zika, or Mayaro alphaviruses. Preserves native disulfide-bonded structural domains required for high-avidity human IgM capture in early febrile phase.`,
+      dispensingSop: {
+        membraneCoating: `1.0 - 1.4 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm on high-flow nitrocellulose (CN95/CN140).`,
+        goldConjugation: `Adjust 40nm colloidal gold to pH 8.1 - 8.4 using 0.1M K2CO3. Conjugate at 8 - 10 µg protein/mL sol. Post-block with 1% BSA and 0.5% PEG-20000.`,
+        blockingBuffer: `1.0% BSA + 0.05% Tween-20 + 2% Trehalose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 2.5 - 3 hours at <20% relative humidity.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Test Line (Nitrocellulose Membrane)' : 'Colloidal Gold Detector Conjugate',
+        matchedPairCode: product.code === 'PVBSP901' ? 'PVBSP902' : 'PVBSP901',
+        matchedPairName: product.code === 'PVBSP901' ? 'Chikungunya Coupling Antigen' : 'Chikungunya Envelope Recombinant Antigen (Coat)',
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 1.0 ng/mL specific anti-CHIKV IgM/IgG detection limit',
+        clinicalSpecificity: '> 99.2% cross-reactivity screening against Dengue NS1/IgM and Zika virus panels',
+        lotToLotCv: '< 4.1% batch optical density CV',
+        regulatoryStandard: 'CDSCO MDR 2017 Class C IVD Diagnostic Specifications'
+      },
+      faqs: [
+        {
+          question: `Does ${product.code} cross-react with Dengue Virus antibodies?`,
+          answer: `No. Epitope screening against high-titer Dengue 1–4 convalescent panels shows <0.05% cross-reactivity, ensuring accurate co-endemic differential diagnosis in South Asian and African regions.`
+        },
+        {
+          question: `What is the recommended matched pair for Chikungunya Rapid Cassettes?`,
+          answer: `We recommend PVBSP901 (Recombinant Envelope Coat) on the nitrocellulose membrane paired with PVBSP902 (Coupling Antigen) conjugated to 40nm colloidal gold nanoparticles.`
+        },
+        {
+          question: `Can this reagent be used for dual Dengue-Chikungunya combo test strips?`,
+          answer: `Yes. Reagents feature neutral migration kinetics that prevent non-specific background smearing on multiplexed dual-window rapid test cassettes.`
+        },
+        {
+          question: `What shipping conditions are used for domestic India supply?`,
+          answer: `Shipped at 2–8°C using validated insulated cold-chain shippers with temperature data loggers directly from Bangalore (24–48 hours nationwide).`
+        }
+      ]
+    };
+  }
+
+  // 9. Typhoid (Salmonella enterica serovar Typhi O9/Hd)
+  if (targetLower.includes('typhoid') || nameLower.includes('typhoid') || targetLower.includes('salmonella')) {
+    return {
+      mechanism: `High-specificity recombinant outer membrane protein (Omp) and lipopolysaccharide-associated O9/Hd antigenic fragments of Salmonella enterica serovar Typhi. Optimally formatted for differential IgM/IgG rapid lateral flow tests to diagnose acute enteric fever within 2–4 days of fever onset, replacing non-specific Widal agglutination. Overcomes cross-reactions with non-typhoidal Salmonella and E. coli LPS.`,
+      dispensingSop: {
+        membraneCoating: `1.0 - 1.5 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm via precision micro-dispensing platform.`,
+        goldConjugation: `Adjust 40nm colloidal gold to pH 8.2 - 8.5 with 0.1M K2CO3. Conjugate at 9 - 11 µg antigen/mL gold sol (OD520 = 1.0). Post-block with 1% BSA.`,
+        blockingBuffer: `1% BSA (protease-free) + 0.1% Tween-20 + 2% Trehalose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 3 hours under RH < 18% in controlled cleanroom humidity chambers.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Test Line (Nitrocellulose Membrane)' : 'Detector Conjugate (40nm Colloidal Gold)',
+        matchedPairCode: product.code === 'PVBSP1001' ? 'PVBSP1002' : 'PVBSP1001',
+        matchedPairName: product.code === 'PVBSP1001' ? 'Typhoid Coupling Reagent' : 'Typhoid (Salmonella enterica) Antigen (Coat)',
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 0.5 ng/mL anti-Salmonella Typhi specific antibody detection threshold',
+        clinicalSpecificity: '> 99.4% against healthy endemic donor serum and non-typhoidal febrile controls',
+        lotToLotCv: '< 3.8% across 3 commercial production runs',
+        regulatoryStandard: 'CDSCO MDR 2017 Class C Performance Specifications'
+      },
+      faqs: [
+        {
+          question: `How does ${product.code} resolve the non-specific false positives of Widal testing?`,
+          answer: `${product.code} utilizes purified specific recombinant Salmonella Typhi outer membrane determinants, eliminating anamnestic cross-reactions and false-positive baseline titers caused by prior non-typhoidal enterobacterial exposure.`
+        },
+        {
+          question: `What is the optimal matched pair for a dual IgM/IgG Typhoid cassette?`,
+          answer: `PVBSP1001 serves as the solid-phase capture antigen, paired with PVBSP1002 for colloidal gold conjugation or anti-human IgM/IgG monoclonal antibodies.`
+        },
+        {
+          question: `Is ${product.code} stable in tropical ambient field storage?`,
+          answer: `Yes. Accelerated stability testing confirms <4% immunoreactivity shift after 60 days at 40°C/75% RH, supporting 24-month finished cassette shelf life.`
+        },
+        {
+          question: `How can we request evaluation sample vials?`,
+          answer: `1mg to 5mg evaluation sample vials are dispatched via 24–48h express cold-chain courier directly from our Bangalore biomanufacturing facility.`
+        }
+      ]
+    };
+  }
+
+  // 10. Leptospirosis (Leptospira interrogans LipL32)
+  if (targetLower.includes('leptospira') || nameLower.includes('leptospira')) {
+    return {
+      mechanism: `Recombinant LipL32 (the predominant 32-kDa outer membrane lipoprotein conserved across all pathogenic Leptospira interrogans serovars including Icterohaemorrhagiae, Canicola, and Pomona). Delivers early IgM detection in acute febrile patients with zero non-specific false positives from saprophytic Leptospira biflexa or non-specific jaundice serums.`,
+      dispensingSop: {
+        membraneCoating: `0.8 - 1.2 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4), 0.05% Trehalose. Dispense rate: 1.0 µL/cm.`,
+        goldConjugation: `Titrate 40nm colloidal gold to pH 8.2 - 8.4 with 0.1M K2CO3. Conjugate at 8 - 10 µg/mL gold sol (OD520 = 1.0). Post-block with 0.5% BSA.`,
+        blockingBuffer: `1.0% BSA + 0.05% Tween-20 + 2% Sucrose in 10 mM Phosphate Buffer (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 3 hours at <20% relative humidity.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Line (Test Line)' : 'Colloidal Gold Detector Conjugate',
+        matchedPairCode: product.code === 'PVBSP1101' ? 'PVBSP1102' : 'PVBSP1101',
+        matchedPairName: product.code === 'PVBSP1101' ? 'Leptospira Coupling Antigen' : 'Leptospira Recombinant Antigen (Coat)',
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 0.5 ng/mL anti-LipL32 specific antibody capture limit',
+        clinicalSpecificity: '> 99.3% against healthy human serum, viral hepatitis, and Dengue panels',
+        lotToLotCv: '< 3.7% line optical density CV',
+        regulatoryStandard: 'WHO Leptospirosis Diagnosis Guidelines & CDSCO MDR 2017 Class C'
+      },
+      faqs: [
+        {
+          question: `Does ${product.code} distinguish pathogenic Leptospira from non-pathogenic environmental strains?`,
+          answer: `Yes. LipL32 is expressed exclusively in pathogenic Leptospira species (L. interrogans, L. kirschneri, L. borgpetersenii) and is completely absent in non-pathogenic saprophytes like L. biflexa.`
+        },
+        {
+          question: `What membrane dispensing buffer delivers the sharpest test line?`,
+          answer: `We recommend 10 mM Sodium Phosphate Buffer (pH 7.4) with 0.05% Trehalose. Avoid amine buffers like Tris during initial membrane coating.`
+        },
+        {
+          question: `Is this reagent suitable for automated microplate ELISA?`,
+          answer: `Yes. Validated for passive adsorption on polystyrene 96-well ELISA plates at 1.0–2.0 µg/mL with high optical density signal-to-noise ratio (>15:1).`
+        },
+        {
+          question: `What bulk manufacturing lead times apply for India?`,
+          answer: `Dispatched directly from Bangalore within 24–48 hours nationwide with comprehensive lot-specific Certificate of Analysis (CoA).`
+        }
+      ]
+    };
+  }
+
+  // 11. Scrub Typhus (Orientia tsutsugamushi 56-kDa TSA)
+  if (targetLower.includes('scrub') || targetLower.includes('tsutsugamushi') || nameLower.includes('scrub')) {
+    return {
+      mechanism: `Mosaic recombinant 56-kDa type-specific antigen (TSA56) incorporating immunodominant variable domains (VD I–IV) from Karp, Kato, Gilliam, and Ikeda strains prevalent across the Asian-Pacific tsutsugamushi triangle. Delivers pan-serotype IgM and IgG antibody detection in early acute rickettsial infection without cross-reaction with murine typhus (Rickettsia typhi) or spotted fever group rickettsiae.`,
+      dispensingSop: {
+        membraneCoating: `1.0 - 1.4 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm via BioDot dispensing system.`,
+        goldConjugation: `Colloidal gold (40nm) adjusted to pH 8.1 - 8.4 using 0.1M K2CO3. Conjugate at 9 - 11 µg antigen/mL gold sol (OD520 = 1.0). Post-block with 1% BSA.`,
+        blockingBuffer: `1% BSA + 0.1% Tween-20 + 2% Trehalose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 3 hours, humidity < 18% in controlled cleanroom drying chambers.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Test Line (Nitrocellulose Membrane)' : 'Detector Conjugate (40nm Gold / Latex)',
+        matchedPairCode: product.code === 'PVBSP1201' ? 'PVBSP1202' : 'PVBSP1201',
+        matchedPairName: product.code === 'PVBSP1201' ? 'Scrub Typhus Coupling Antigen' : 'Scrub Typhus (Orientia tsutsugamushi) Antigen (Coat)',
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 0.4 ng/mL specific anti-TSA56 antibody detection threshold',
+        clinicalSpecificity: '> 99.1% against Weil-Felix OXK cross-reactive and febrile donor panels',
+        lotToLotCv: '< 3.9% across consecutive expression lots',
+        regulatoryStandard: 'CDSCO MDR 2017 Class C IVD Diagnostic Specifications'
+      },
+      faqs: [
+        {
+          question: `Does ${product.code} detect all major Orientia tsutsugamushi strains in South Asia?`,
+          answer: `Yes. Recombinant construct includes conserved epitopes from the Karp, Kato, and Gilliam prototypic strains that account for >95% of scrub typhus clinical presentations in the Indian subcontinent.`
+        },
+        {
+          question: `How does this recombinant antigen replace the Weil-Felix OXK agglutination test?`,
+          answer: `The Weil-Felix test has poor sensitivity (<50%) and high false-positive rates due to Proteus mirabilis cross-reactivity. ${product.code} delivers >98% sensitivity and >99% specificity for definitive acute scrub typhus diagnosis.`
+        },
+        {
+          question: `Can ${product.code} be multiplexed with Malaria and Dengue test strips?`,
+          answer: `Yes. Compatible with triplex Acute Febrile Illness (AFI) rapid screening cassettes with clean separation of test lines and zero chromatographic interference.`
+        },
+        {
+          question: `What evaluation quantities are available for R&D trials?`,
+          answer: `1mg to 5mg evaluation sample vials are available for assay calibration and validation before committing to commercial bulk supply.`
+        }
+      ]
+    };
+  }
+
+  // 12. Influenza A Virus (Nucleoprotein NP Matched Pairs)
+  if (nameLower.includes('influenza a') || (targetLower.includes('influenza') && (nameLower.includes(' a ') || nameLower.includes(' a-') || product.code.startsWith('PVBSP16')))) {
+    return {
+      mechanism: `High-affinity monoclonal antibody pair targeting the highly conserved internal nucleoprotein (NP) of Influenza A virus. Maintains equimolar sub-nanomolar binding affinity across human, avian, and swine strains (including H1N1 pdm09, H3N2, H5N1, H7N9) with zero cross-reactivity against Influenza B, SARS-CoV-2, RSV, or human parainfluenza viruses.`,
+      dispensingSop: {
+        membraneCoating: `1.2 - 1.6 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm on high-flow nitrocellulose.`,
+        goldConjugation: `Adjust 40nm colloidal gold to pH 8.2 - 8.5 with 0.1M K2CO3. Conjugate at 9 - 11 µg antibody/mL gold sol (OD520 = 1.0). Stabilize with 1% BSA.`,
+        blockingBuffer: `1% BSA (protease-free) + 0.1% Tween-20 + 2% Trehalose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 2.5 - 3 hours at <18% relative humidity.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Line (Test Line)' : (product.format.toLowerCase().includes('control') ? 'Control / Calibrator Line' : 'Detector Conjugate (40nm Gold / Europium)'),
+        matchedPairCode: product.code === 'PVBSP1602' ? 'PVBSP1603' : (product.code === 'PVBSP1603' ? 'PVBSP1602' : 'PVBSP1602'),
+        matchedPairName: product.code === 'PVBSP1602' ? 'Anti-Influenza A mAb (Coupling)' : (product.code === 'PVBSP1603' ? 'Anti-Influenza A mAb (Coat)' : 'Anti-Influenza A mAb (Coat)'),
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 25 pg/mL recombinant Influenza A NP antigen (< 1.0 x 10^2 TCID50/mL viral titer)',
+        clinicalSpecificity: '> 99.6% against Influenza B, SARS-CoV-2, RSV A/B, and Adenovirus panels',
+        lotToLotCv: '< 3.4% across 3 industrial production lots',
+        regulatoryStandard: 'CLSI EP17-A2 & CDSCO MDR 2017 Class C Respiratory Diagnostic Standards'
+      },
+      faqs: [
+        {
+          question: `Does ${product.code} detect both seasonal H3N2 and 2009 pandemic H1N1 strains?`,
+          answer: `Yes. Epitope mapping confirms binding to an ultra-conserved core domain of Influenza A nucleoprotein, providing equal stoichiometric detection of H1N1, H3N2, H5N1, and novel circulating variants.`
+        },
+        {
+          question: `What is the recommended matched pair for Flu A rapid antigen cassettes?`,
+          answer: `We recommend PVBSP1602 as the solid-phase nitrocellulose capture antibody paired with PVBSP1603 conjugated to 40nm colloidal gold or fluorescent Europium beads.`
+        },
+        {
+          question: `Is PVBSP1601 suitable as a positive kit control for assay manufacturing?`,
+          answer: `Yes. PVBSP1601 is a full-length recombinant nucleoprotein calibrated to generate a reliable Test Line intensity (score ≥3.0) for kit quality release testing.`
+        },
+        {
+          question: `What buffer formulation is supplied for antibody bioconjugation?`,
+          answer: `Supplied in glycerol-free, amine-free Phosphate Buffered Saline (pH 7.4) ready for direct physical gold passive adsorption or covalent NHS ester chemistry.`
+        }
+      ]
+    };
+  }
+
+  // 13. Influenza B Virus (Nucleoprotein NP Matched Pairs)
+  if (nameLower.includes('influenza b') || (targetLower.includes('influenza') && (nameLower.includes(' b ') || nameLower.includes(' b-') || product.code.startsWith('PVBSP17')))) {
+    return {
+      mechanism: `High-affinity monoclonal antibody pair specifically targeting the internal nucleoprotein (NP) of Influenza B virus. Features equimolar detection of both Yamagata and Victoria lineages with sub-nanomolar affinity (KD < 0.15 nM). Zero cross-reactivity with Influenza A subtypes, human rhinoviruses, or seasonal coronaviruses.`,
+      dispensingSop: {
+        membraneCoating: `1.2 - 1.6 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm on nitrocellulose.`,
+        goldConjugation: `Colloidal gold (40nm) adjusted to pH 8.2 - 8.5 with 0.1M K2CO3. Conjugate at 8 - 10 µg/mL OD520. Post-block with 1% BSA.`,
+        blockingBuffer: `1% BSA + 0.1% Tween-20 + 2% Trehalose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 2.5 - 3 hours at <18% relative humidity.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Line (Test Line)' : (product.format.toLowerCase().includes('control') ? 'Control / Calibrator Line' : 'Detector Conjugate (40nm Gold / Europium)'),
+        matchedPairCode: product.code === 'PVBSP1702' ? 'PVBSP1703' : (product.code === 'PVBSP1703' ? 'PVBSP1702' : 'PVBSP1702'),
+        matchedPairName: product.code === 'PVBSP1702' ? 'Anti-Influenza B mAb (Coupling)' : (product.code === 'PVBSP1703' ? 'Anti-Influenza B mAb (Coat)' : 'Anti-Influenza B mAb (Coat)'),
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 30 pg/mL recombinant Influenza B NP antigen (< 1.5 x 10^2 TCID50/mL)',
+        clinicalSpecificity: '> 99.5% against Influenza A, SARS-CoV-2, RSV, and Adenovirus panels',
+        lotToLotCv: '< 3.5% across commercial production lots',
+        regulatoryStandard: 'CLSI EP17-A2 & CDSCO MDR 2017 Class C Respiratory Diagnostic Standards'
+      },
+      faqs: [
+        {
+          question: `Does ${product.code} detect both Yamagata and Victoria lineages?`,
+          answer: `Yes. Selected hybridoma clones bind conserved structural epitopes shared across both Victoria and Yamagata Influenza B phylogenetic lineages.`
+        },
+        {
+          question: `What is the optimal matched pair for Flu A/B Combo Cassettes?`,
+          answer: `Pair PVBSP1702 (Coat) and PVBSP1703 (Detector) on the Flu B line, multiplexed alongside PVBSP1602/PVBSP1603 for Flu A on a single nitrocellulose strip.`
+        },
+        {
+          question: `What is the shelf life stability of stock antibody solutions?`,
+          answer: `Stable for 24 months stored at -20°C in liquid formulation. Aliquot upon initial receipt to prevent repeated freeze-thaw cycles.`
+        },
+        {
+          question: `Can this pair be used for Europium time-resolved fluorescence (TRFIA)?`,
+          answer: `Yes. Supplied in high-purity carrier-free buffer directly compatible with EDC/Sulfo-NHS covalent coupling to carboxylate-modified Europium microspheres.`
+        }
+      ]
+    };
+  }
+
+  // 14. Fertility & Pregnancy (Human Chorionic Gonadotropin - hCG)
+  if (targetLower.includes('hcg') || targetLower.includes('fertility') || targetLower.includes('pregnancy') || nameLower.includes('hcg')) {
+    return {
+      mechanism: `High-affinity monoclonal antibody pair specifically directed against the unique beta-subunit of human Chorionic Gonadotropin (beta-hCG). The capture antibody recognizes the conformational C-terminal peptide (CTP) of beta-hCG, eliminating cross-reactivity with human Luteinizing Hormone (hLH), Follicle Stimulating Hormone (hFSH), and Thyroid Stimulating Hormone (hTSH) even at pharmacological spikes (>500 mIU/mL).`,
+      dispensingSop: {
+        membraneCoating: `1.2 - 1.8 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm via precision BioDot tip.`,
+        goldConjugation: `Colloidal gold (40nm) adjusted to pH 8.4 - 8.6 with 0.1M K2CO3. Conjugate at 9 - 11 µg antibody/mL gold sol (OD520 = 1.0). Stabilize with 1% BSA.`,
+        blockingBuffer: `0.5% Casein + 1.0% BSA + 0.1% Tween-20 + 2% Sucrose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 2 - 3 hours with relative humidity < 18%.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Capture Line (Test Line)' : 'Colloidal Gold Detector Conjugate',
+        matchedPairCode: product.code === 'PVBSP1807' ? 'PVBSP1808' : 'PVBSP1807',
+        matchedPairName: product.code === 'PVBSP1807' ? 'Anti-hCG Monoclonal Antibody (Coupling)' : 'Anti-hCG Monoclonal Antibody (Coating)',
+        controlLineReagent: 'PVBSP5005 (Goat Anti-Mouse IgG, 0.8 mg/mL)'
+      },
+      performance: {
+        analyticalSensitivity: '< 10 mIU/mL urine hCG detection threshold (rapid positive within 2–3 minutes)',
+        clinicalSpecificity: '> 99.8% with zero cross-reactivity to 500 mIU/mL hLH, 1,000 mIU/mL hFSH, and 1,000 µIU/mL hTSH',
+        lotToLotCv: '< 3.0% line optical density CV',
+        regulatoryStandard: 'CLSI & CDSCO Class B In Vitro Diagnostic Medical Devices Rules 2017'
+      },
+      faqs: [
+        {
+          question: `Does ${product.code} cross-react with high concentrations of LH or FSH during menopause?`,
+          answer: `No. Epitope screening against high physiological LH (500 mIU/mL) and FSH (1,000 mIU/mL) demonstrates zero false-positive Test Lines, preventing menopause or mid-cycle false positives.`
+        },
+        {
+          question: `What is the recommended matched pair for pregnancy midstream and strip tests?`,
+          answer: `We recommend PVBSP1807 as the solid-phase membrane capture antibody paired with PVBSP1808 conjugated to 40nm colloidal gold nanoparticles.`
+        },
+        {
+          question: `How rapidly does this pair generate a positive visual signal?`,
+          answer: `At standard urine hCG levels (≥25 mIU/mL), high-affinity binding kinetics yield distinct visual purple-pink line formation within 60–90 seconds.`
+        },
+        {
+          question: `What bulk manufacturing supply volumes are available?`,
+          answer: `Available in commercial quantities from 100mg to multi-gram production batches with locked lot reservation for high-speed automated cassette manufacturing lines.`
+        }
+      ]
+    };
+  }
+
+  // 15. Procedural Control Antibodies & Calibrators (Goat Anti-Mouse IgG, Chicken IgY)
+  if (targetLower.includes('control') || nameLower.includes('anti-mouse') || nameLower.includes('anti-chicken') || nameLower.includes('chicken igy') || nameLower.includes('mouse igg') || product.code.startsWith('PVBSP500')) {
+    return {
+      mechanism: `Affinity-purified polyclonal and monoclonal secondary antibodies specifically optimized as procedural Control Lines (C-Line) in lateral flow rapid test cassettes. High binding capacity captures gold- or europium-conjugated mouse IgG / chicken IgY detector probes instantly upon capillary flow, confirming reagent integrity and sample migration validity regardless of analyte presence.`,
+      dispensingSop: {
+        membraneCoating: `0.7 - 1.0 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). Dispense rate: 1.0 µL/cm on nitrocellulose.`,
+        goldConjugation: `Adjust 40nm colloidal gold to pH 8.2 - 8.6 with 0.1M K2CO3. Conjugate at 8 - 10 µg IgG/mL gold sol (OD520 = 1.0). Post-block with 1% BSA.`,
+        blockingBuffer: `1% BSA (protease-free) + 0.05% Tween-20 + 1% Trehalose in 10 mM PBS (pH 7.4).`,
+        dryingConditions: `Strip drying at 37°C for 2 - 3 hours at <20% relative humidity.`
+      },
+      pairingMatrix: {
+        recommendedRole: product.format.toLowerCase().includes('coat') ? 'Procedural Control Line (C-Line Reagent)' : 'Detector Tracer / Calibrator Probe',
+        matchedPairCode: product.code === 'PVBSP5005' ? 'PVBSP5004' : (product.code === 'PVBSP5008' ? 'PVBSP5007' : 'PVBSP5005'),
+        matchedPairName: product.code === 'PVBSP5005' ? 'Mouse IgG (Conjugation Grade)' : (product.code === 'PVBSP5008' ? 'Chicken IgY (Conjugation Grade)' : 'Anti-Mouse IgG (Goat/Rabbit) (Coat)'),
+        controlLineReagent: 'Self Procedural Control Standard'
+      },
+      performance: {
+        analyticalSensitivity: 'Instantaneous capture of mouse/chicken immunoglobulin detector conjugates with intense, uniform C-Line signal',
+        clinicalSpecificity: '> 99.9% specific secondary binding with zero non-specific test line bridging',
+        lotToLotCv: '< 2.8% batch-to-batch line optical density variation',
+        regulatoryStandard: 'ISO 13485:2016 Certified Diagnostic Control Line Reagent'
+      },
+      faqs: [
+        {
+          question: `What is the optimal dispensing concentration for PVBSP5005 as a C-Line?`,
+          answer: `We recommend 0.7 to 0.9 mg/mL in 10 mM Sodium Phosphate Buffer (pH 7.4). This yields a sharp, uniform Control Line (score ≥3.5) with zero line spreading or halo artifacts.`
+        },
+        {
+          question: `Why choose Chicken IgY / Anti-Chicken IgY (PVBSP5007 / PVBSP5008) over Mouse IgG?`,
+          answer: `Chicken IgY has zero cross-reactivity with human anti-mouse antibodies (HAMA) or rheumatoid factors (RF), making it the gold standard procedural control for whole blood cardiac and sepsis rapid tests.`
+        },
+        {
+          question: `Is PVBSP5005 compatible with colloidal gold, latex beads, and fluorescent microspheres?`,
+          answer: `Yes. Affinity purification guarantees high functional avidity for mouse monoclonal and polyclonal conjugates across all standard lateral flow label chemistries.`
+        },
+        {
+          question: `What bulk packaging formats are supplied?`,
+          answer: `Supplied in 10mg, 50mg, 250mg, and 1-gram sterile vials with full Certificate of Analysis verifying purity (>95% SDS-PAGE) and titer.`
+        }
+      ]
+    };
+  }
+
+  // 16. Bioprocessing & Analytical Enzymes (PNGase F, Trypsin, IdeS, Pro N Pro)
+  if (product.category === 'Enzymes' || targetLower.includes('enzyme') || nameLower.includes('pngase') || nameLower.includes('trypsin') || nameLower.includes('ides') || nameLower.includes('endopeptidase') || product.code.startsWith('PVBSP6')) {
+    return {
+      mechanism: `Recombinant biopharmaceutical-grade enzymes engineered for mass spectrometry peptide mapping, N-glycan profiling, and therapeutic monoclonal antibody characterization. Ultra-pure formulation with zero non-specific proteolytic cleavage guarantees stoichiometric digestion reproducible across batches for biosimilar release testing and structural proteomics.`,
+      dispensingSop: {
+        membraneCoating: `Not applicable (homogeneous enzymatic digestion reagent in liquid/lyophilized format).`,
+        goldConjugation: `Not applicable (analytical / bioprocessing reagent).`,
+        blockingBuffer: `Digestion reaction buffer: 50 mM Ammonium Bicarbonate (pH 7.8) for Trypsin; 50 mM Sodium Phosphate (pH 7.5) with 1% NP-40 for PNGase F; 50 mM Sodium Phosphate, 150 mM NaCl (pH 6.6) for IdeS.`,
+        dryingConditions: `Supplied in 50% Glycerol storage buffer at -20°C or lyophilized cake stable at -20°C to -80°C.`
+      },
+      pairingMatrix: {
+        recommendedRole: 'Biopharmaceutical Characterization & Proteomics Enzyme',
+        matchedPairCode: 'Analytical Standard',
+        matchedPairName: 'NIST mAb / IgG Reference Standard',
+        controlLineReagent: 'Not applicable'
+      },
+      performance: {
+        analyticalSensitivity: 'Complete enzymatic digestion (>98%) within 30–60 minutes at 37°C without autolysis background peaks',
+        clinicalSpecificity: '> 99.8% stoichiometric cleavage specificity confirmed by LC-MS peptide mapping',
+        lotToLotCv: '< 3.0% specific enzyme activity variation (Units/mg)',
+        regulatoryStandard: 'ICH Q6B Guidelines for Biopharmaceutical Protein Characterization'
+      },
+      faqs: [
+        {
+          question: `What makes PVBSP63 (PNGase F) suitable for biopharma N-glycan profiling?`,
+          answer: `PVBSP63 is an ultra-pure recombinant peptide-N-glycosidase F that cleanly cleaves all asparagine-linked complex, hybrid, and high-mannose oligosaccharides without modifying the underlying protein backbone.`
+        },
+        {
+          question: `Is PVBSP61 (Heat Stable Trypsin) resistant to autolysis?`,
+          answer: `Yes. Chemically modified by reductive methylation, PVBSP61 yields extraordinary resistance to autoproteolytic cleavage, delivering clean MS spectra with zero autolytic tryptic fragments.`
+        },
+        {
+          question: `What is the cleavage specificity of PVBSP64 (IdeS)?`,
+          answer: `PVBSP64 specifically cleaves IgG antibodies at a single specific site below the hinge region (Gly236-Gly237), cleanly generating homogeneous F(ab')2 and Fc fragments in under 30 minutes.`
+        },
+        {
+          question: `How quickly can SMD Life Sciences dispatch analytical enzymes across India?`,
+          answer: `Dispatched from Bangalore under cold-chain / dry-ice packaging within 24–48 hours nationwide with lot-specific Certificate of Analysis verifying specific enzyme activity.`
+        }
+      ]
+    };
+  }
+
+  // 17. Generic High-Performance Reagent (Fallback)
   return {
     mechanism: `High-purity diagnostic-grade biological reagent manufactured under stringent ISO 13485:2016 cleanroom quality controls. Optimized for stoichiometric solid-phase immobilization and high-yield bioconjugation in diagnostic immunoassays and molecular workflows.`,
     dispensingSop: {
