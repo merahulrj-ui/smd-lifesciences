@@ -2,7 +2,7 @@ import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 
 export const metadata = {
-  title: 'Global Technical Sales & CDMO Inquiries | SMD Life Sciences',
+  title: 'Global Technical Sales & CDMO Inquiries',
   description: 'Connect with SMD Life Sciences. Global supply of recombinant antigens, monoclonal antibodies, and diagnostic CDMO services for IVD manufacturers across North America, Europe, APAC, and India.',
   openGraph: {
     title: 'Global Technical Sales & CDMO Inquiries | SMD Life Sciences',
@@ -11,11 +11,20 @@ export const metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Contact SMD Life Sciences Bangalore Scientific Desk',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Global Technical Sales & CDMO Inquiries | SMD Life Sciences',
     description: 'Connect with SMD Life Sciences. Global supply of recombinant antigens, monoclonal antibodies, and diagnostic CDMO services for IVD manufacturers across North America, Europe, APAC, and India.',
+    images: ['https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp'],
   },
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/contact',

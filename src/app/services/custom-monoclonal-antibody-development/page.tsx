@@ -3,7 +3,7 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India | SMD Life Sciences',
+  title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India',
   description: 'Turnkey custom rabbit monoclonal antibodies & murine hybridoma development for IVD rapid test manufacturers, ELISA developers, and biopharma. Sub-nanomolar affinity, 4-phase milestone workflow, matched pair screening, and 100% client IP ownership in Bangalore. Request evaluation quote.',
   keywords: [
     'custom rabbit monoclonal antibodies',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     canonical: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
   },
   openGraph: {
-    title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India | SMD Life Sciences',
+    title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India',
     description: '4-Phase milestone-based custom rabbit monoclonal & murine hybridoma antibody generation with guaranteed titer (>= 1:128,000), 2-5 validated clones, and 100% client IP assignment in Bangalore.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
     siteName: 'SMD Life Sciences',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India | SMD Life Sciences',
+    title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India',
     description: 'Milestone-based hybridoma & rabbit mAb generation, matched pair screening for lateral flow & ELISA, and Protein A purification in Bangalore.',
     images: ['https://lifesciences.smdmedicare.in/images/biotech_microplate_assay.webp'],
   },

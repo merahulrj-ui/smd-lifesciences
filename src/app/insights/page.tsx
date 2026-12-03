@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { STATIC_INSIGHTS } from '@/data/insights';
 
 export const metadata: Metadata = {
-  title: 'IVD Assay Development Whitepapers, Antibody Pairing & SOPs | SMD Life Sciences',
+  title: 'IVD Assay Development Whitepapers, Antibody Pairing & SOPs',
   description: 'Technical whitepapers, lateral flow nitrocellulose coating SOPs, 40nm colloidal gold conjugation protocols, and monoclonal antibody pairing benchmarks for IVD manufacturers.',
   keywords: [
     'IVD raw materials for immunoassay manufacturing',
@@ -23,6 +23,14 @@ export const metadata: Metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_lateral_flow.webp',
+        width: 1200,
+        height: 630,
+        alt: 'IVD Assay Development Whitepapers & SOPs',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',

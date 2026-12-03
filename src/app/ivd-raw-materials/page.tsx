@@ -4,7 +4,7 @@ import { BIOTECH_PRODUCTS } from '@/data/products';
 import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
-  title: 'Bulk IVD Antigen & Diagnostic Antibody Supplier India | Immunoassay Raw Materials | SMD Life Sciences',
+  title: 'Bulk IVD Antigen & Diagnostic Antibody Supplier India | Immunoassay Raw Materials',
   description: 'India\'s premier B2B bulk IVD antigen and diagnostic antibody supplier in Bangalore. High-purity recombinant antigens (HIV, Syphilis, Dengue NS1, Cytokines), matched monoclonal antibodies, and lateral flow / ELISA immunoassay raw materials with Lot CoA.',
   keywords: [
     'bulk ivd antigen supplier',

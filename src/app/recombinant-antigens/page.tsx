@@ -4,7 +4,7 @@ import { BIOTECH_PRODUCTS } from '@/data/products';
 import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
-  title: 'Bulk IVD Recombinant & Native Antigens Supplier India (HIV, Syphilis, Dengue) | SMD Life Sciences',
+  title: 'Bulk IVD Recombinant & Native Antigens Supplier India (HIV, Syphilis, Dengue)',
   description: 'Direct B2B bulk IVD antigen supplier in India (Bangalore). High-purity (>95% SEC-HPLC) HIV-1/2 (PV1 Series), Syphilis Tp15/17/47, Dengue NS1, Malaria HRP2, and IL-6/PCT Cytokine recombinant & native antigens. Request 1mg–5mg samples & Lot CoA.',
   keywords: [
     'bulk ivd antigen supplier',

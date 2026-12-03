@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy & Confidentiality Protocol | SMD Life Sciences',
+  title: 'Privacy Policy & Confidentiality Protocol',
   description: 'Data protection policies, non-disclosure compliance, proprietary sequence security, and client confidentiality protocols at SMD Life Sciences.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/privacy-policy',
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp',
+        width: 1200,
+        height: 630,
+        alt: 'SMD Life Sciences Confidentiality & Privacy Policy',
+      },
+    ],
   },
 };
 

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About Us | SMD Life Sciences - SMD Medicare',
+  title: 'About Us | SMD Medicare',
   description: 'Discover SMD Life Sciences, the dedicated diagnostic division of SMD Medicare, in technical collaboration with Pentavalent Bio Sciences, Bangalore.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/about',
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp',
+        width: 1200,
+        height: 630,
+        alt: 'SMD Life Sciences Bangalore Biomanufacturing Facility',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',

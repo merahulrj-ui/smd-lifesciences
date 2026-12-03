@@ -3,7 +3,7 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol) | SMD Life Sciences',
+  title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol)',
   description: 'High-titer custom rabbit polyclonal antibody production in Bangalore. Standard 70-day and express 45-day protocols, antigen-affinity purification, ELISA titer >= 1:128,000 guarantee. Fast 24–48h cold-chain dispatch across India. Request instant B2B quote.',
   keywords: [
     'custom rabbit antibody production',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     canonical: 'https://lifesciences.smdmedicare.in/services/custom-polyclonal-antibody-production',
   },
   openGraph: {
-    title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol) | SMD Life Sciences',
+    title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol)',
     description: 'Guaranteed ELISA titer (>= 1:128,000) custom rabbit and mouse polyclonal antibody production with protein A and antigen-affinity purification in Bangalore. Express 45-day protocol available.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-polyclonal-antibody-production',
     siteName: 'SMD Life Sciences',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol) | SMD Life Sciences',
+    title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol)',
     description: 'High-yield rabbit polyclonal production, peptide conjugation, and affinity chromatography in Bangalore.',
     images: ['https://lifesciences.smdmedicare.in/images/biotech_chromatography.webp'],
   },

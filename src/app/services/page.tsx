@@ -3,7 +3,7 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'IVD Reagent Development & Custom Biologics Services India | Antibodies, Antigens & Bioconjugation | SMD Life Sciences',
+  title: 'IVD Reagent Development & Custom Biologics Services India | Antibodies, Antigens & Bioconjugation',
   description: 'Bangalore CDMO for custom monoclonal & polyclonal antibody development, 40nm colloidal gold bioconjugation, HRP/Biotin labelling, and recombinant antigen production for IVD test kit manufacturers. 24–48h express cold-chain across India.',
   keywords: [
     'custom monoclonal antibody development',

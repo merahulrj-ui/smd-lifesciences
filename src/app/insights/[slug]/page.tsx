@@ -17,14 +17,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const art = getStaticInsightBySlug(cleanSlug);
 
   if (!art) {
-    return { title: 'Scientific Insight | SMD Life Sciences' };
+    return { title: 'Scientific Insight' };
   }
 
   const desc = art.excerpt || `Technical whitepaper: ${art.title}. Advanced protocols and validation data for diagnostic manufacturers.`;
 
   const cleanTitle = art.title.replace(/\s+/g, ' ').trim();
   const titleCore = cleanTitle.length > 58 ? cleanTitle.split(/[:|—–]/)[0].trim() : cleanTitle;
-  const pageTitle = `${titleCore} | Protocol & Bench Guide (2026) | SMD Life Sciences`;
+  const pageTitle = `${titleCore} | Protocol & Bench Guide (2026)`;
 
   return {
     title: pageTitle,

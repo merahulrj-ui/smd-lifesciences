@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & Commercial Supply Agreements | SMD Life Sciences',
+  title: 'Terms of Service & Commercial Supply Agreements',
   description: 'Terms of service, reagent evaluation sample conditions, commercial manufacturing supply terms, and CDMO milestone agreements at SMD Life Sciences.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/terms',
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp',
+        width: 1200,
+        height: 630,
+        alt: 'SMD Life Sciences Commercial Supply Terms',
+      },
+    ],
   },
 };
 

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Biological Reagent Replacement & Quality Guarantee Policy | SMD Life Sciences',
+  title: 'Biological Reagent Replacement & Quality Guarantee Policy',
   description: 'Quality assurance guarantee, lot-to-lot Certificate of Analysis (CoA) compliance, defective cold-chain reporting window, and replacement terms for diagnostic antibodies and recombinant antigens.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/return-policy',
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp',
+        width: 1200,
+        height: 630,
+        alt: 'SMD Life Sciences Quality Assurance Policy',
+      },
+    ],
   },
 };
 

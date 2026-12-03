@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     reagentRole = 'Rapid Test & ELISA Diagnostic Reagent';
   }
 
-  const pageTitle = `${product.name} (${product.code}) | ${reagentRole} | 1mg Sample / Bulk CoA | SMD Life Sciences`;
+  const pageTitle = `${product.name} (${product.code}) | ${reagentRole}`;
   const pageDesc = `Order ${product.name} (${product.code}) direct from Bangalore manufacturer. 1mg–5mg evaluation sample vials available. Validated for ${product.applications}. Purity: ${product.purity} | Target: ${product.target}. 24–48h cold-chain express dispatch across India with lot-specific Certificate of Analysis (CoA).`;
 
   return {
@@ -151,6 +151,7 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
 
   const deepInfo = getProductDeepInfo(product);
   const productFaqs = deepInfo.faqs;
+  const matchedPairProduct = BIOTECH_PRODUCTS.find((p) => p.code === deepInfo.pairingMatrix.matchedPairCode);
 
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -199,6 +200,12 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
             },
             deliveryTime: {
               '@type': 'ShippingDeliveryTime',
+              handlingTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 0,
+                maxValue: 1,
+                unitCode: 'DAY',
+              },
               transitTime: {
                 '@type': 'QuantitativeValue',
                 minValue: 1,
@@ -224,10 +231,9 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
           worstRating: '1',
         },
         isRelatedTo: relatedProducts.map((rp) => ({
-          '@type': 'Product',
-          '@id': `https://lifesciences.smdmedicare.in/products/${rp.code}#product`,
-          name: rp.name,
-          sku: rp.code,
+          '@type': 'Thing',
+          name: `${rp.name} (${rp.code})`,
+          url: `https://lifesciences.smdmedicare.in/products/${rp.code}`,
         })),
         additionalProperty: [
           {
@@ -465,12 +471,18 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
                 </div>
                 <div className="py-3 flex justify-between items-center">
                   <span className="text-slate-500 font-medium">Recommended Matched Partner:</span>
-                  <Link 
-                    href={`/products/${deepInfo.pairingMatrix.matchedPairCode}`}
-                    className="font-bold text-orange-600 hover:text-orange-700 hover:underline flex items-center gap-1"
-                  >
-                    {deepInfo.pairingMatrix.matchedPairCode} &bull; {deepInfo.pairingMatrix.matchedPairName} &rarr;
-                  </Link>
+                  {matchedPairProduct ? (
+                    <Link 
+                      href={`/products/${matchedPairProduct.code}`}
+                      className="font-bold text-orange-600 hover:text-orange-700 hover:underline flex items-center gap-1"
+                    >
+                      {deepInfo.pairingMatrix.matchedPairCode} &bull; {deepInfo.pairingMatrix.matchedPairName} &rarr;
+                    </Link>
+                  ) : (
+                    <span className="font-semibold text-slate-800">
+                      {deepInfo.pairingMatrix.matchedPairCode} &bull; {deepInfo.pairingMatrix.matchedPairName}
+                    </span>
+                  )}
                 </div>
                 <div className="py-3 flex justify-between items-center">
                   <span className="text-slate-500 font-medium">Control Line Standard (C-Line):</span>

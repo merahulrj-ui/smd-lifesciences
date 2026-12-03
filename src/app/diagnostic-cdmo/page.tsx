@@ -3,7 +3,7 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development | SMD Life Sciences',
+  title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development',
   description: 'Specialized Contract Development and Manufacturing Organization (CDMO) in Bangalore for IVD companies. End-to-end rapid lateral flow and ELISA assay development, antibody pairing, and commercial scale-up.',
   keywords: [
     'CDMO diagnostic development India',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     canonical: 'https://lifesciences.smdmedicare.in/diagnostic-cdmo',
   },
   openGraph: {
-    title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development | SMD Life Sciences',
+    title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development',
     description: 'Milestone-based contract development for IVD test kit manufacturers in Bangalore. Hybridoma generation, antigen expression, and rapid test assembly.',
     url: 'https://lifesciences.smdmedicare.in/diagnostic-cdmo',
     siteName: 'SMD Life Sciences',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development | SMD Life Sciences',
+    title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development',
     description: 'Contract development for IVD test kit manufacturers in Bangalore. Hybridoma generation, antigen expression, and rapid test assembly.',
     images: ['https://lifesciences.smdmedicare.in/images/biotech_bioreactors.webp'],
   },

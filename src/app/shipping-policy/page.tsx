@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Cold-Chain Logistics & Biological Reagent Shipping Policy | SMD Life Sciences',
+  title: 'Cold-Chain Logistics & Biological Reagent Shipping Policy',
   description: 'Express 24-48h domestic and international cold-chain logistics for biological reagents, recombinant antigens, and monoclonal antibodies from our Bangalore bio-cluster facility. Validated temperature packaging (-20°C Dry Ice, 2-8°C Blue Ice).',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/shipping-policy',
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'https://lifesciences.smdmedicare.in/images/biotech_cleanroom_hero.webp',
+        width: 1200,
+        height: 630,
+        alt: 'SMD Life Sciences Cold-Chain Logistics Facility',
+      },
+    ],
   },
 };
 

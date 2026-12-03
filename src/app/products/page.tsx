@@ -6,7 +6,7 @@ import BiotechCatalogClient from '@/components/BiotechCatalogClient';
 import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
-  title: 'Bulk IVD Antigen & Diagnostic Antibody Supplier India | 70+ Validated Reagents | SMD Life Sciences',
+  title: 'Bulk IVD Antigen & Diagnostic Antibody Supplier India | 70+ Validated Reagents',
   description: 'Direct bulk IVD antigen & diagnostic monoclonal antibody supplier in India (Bangalore). Source HIV-1/2, Syphilis Tp15/47, Dengue NS1, Malaria HRP2, HBsAg, HCV, Troponin I & IL-6 (>95% purity). Request 1mg-5mg evaluation sample & batch CoA.',
   keywords: [
     'bulk ivd antigen supplier',
