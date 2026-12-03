@@ -3,8 +3,10 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India',
-  description: 'Turnkey custom rabbit monoclonal antibodies & murine hybridoma development for IVD rapid test manufacturers, ELISA developers, and biopharma. Sub-nanomolar affinity, 4-phase milestone workflow, matched pair screening, and 100% client IP ownership in Bangalore. Request evaluation quote.',
+  title: {
+    absolute: 'Custom Monoclonal Antibody & Rabbit mAb Development India',
+  },
+  description: 'Turnkey custom rabbit mAb & murine hybridoma development in Bangalore. Sub-nanomolar affinity, matched pair screening & 100% client IP ownership.',
   keywords: [
     'custom rabbit monoclonal antibodies',
     'custom rabbit monoclonal antibody',

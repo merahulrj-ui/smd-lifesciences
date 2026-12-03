@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy & Confidentiality Protocol',
+  title: 'Privacy & NDA Confidentiality Policy',
   description: 'Data protection policies, non-disclosure compliance, proprietary sequence security, and client confidentiality protocols at SMD Life Sciences.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/privacy-policy',

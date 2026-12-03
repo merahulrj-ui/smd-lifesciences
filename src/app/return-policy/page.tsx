@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Biological Reagent Replacement & Quality Guarantee Policy',
-  description: 'Quality assurance guarantee, lot-to-lot Certificate of Analysis (CoA) compliance, defective cold-chain reporting window, and replacement terms for diagnostic antibodies and recombinant antigens.',
+  title: 'Reagent Quality & Replacement Policy',
+  description: 'Lot-to-lot CoA compliance guarantee, 7-day cold-chain inspection window & rapid replacement policy for diagnostic antibodies and recombinant antigens.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/return-policy',
   },

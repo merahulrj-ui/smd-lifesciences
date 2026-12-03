@@ -2,8 +2,8 @@ import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 
 export const metadata = {
-  title: 'Global Technical Sales & CDMO Inquiries',
-  description: 'Connect with SMD Life Sciences. Global supply of recombinant antigens, monoclonal antibodies, and diagnostic CDMO services for IVD manufacturers across North America, Europe, APAC, and India.',
+  title: 'Technical Sales & CDMO Inquiries',
+  description: 'Contact SMD Life Sciences for bulk recombinant antigens, monoclonal antibodies & diagnostic CDMO services. 1mg–5mg samples & 24–48h cold-chain dispatch.',
   openGraph: {
     title: 'Global Technical Sales & CDMO Inquiries | SMD Life Sciences',
     description: 'Connect with SMD Life Sciences. Global supply of recombinant antigens, monoclonal antibodies, and diagnostic CDMO services for IVD manufacturers across North America, Europe, APAC, and India.',

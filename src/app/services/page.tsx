@@ -3,8 +3,10 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'IVD Reagent Development & Custom Biologics Services India | Antibodies, Antigens & Bioconjugation',
-  description: 'Bangalore CDMO for custom monoclonal & polyclonal antibody development, 40nm colloidal gold bioconjugation, HRP/Biotin labelling, and recombinant antigen production for IVD test kit manufacturers. 24–48h express cold-chain across India.',
+  title: {
+    absolute: 'Custom Antibody Development & IVD CDMO | SMD Life Sciences',
+  },
+  description: 'Bangalore CDMO for custom monoclonal & polyclonal antibody development, 40nm colloidal gold conjugation, HRP labelling & recombinant antigen production.',
   keywords: [
     'custom monoclonal antibody development',
     'custom monoclonal antibody production service',

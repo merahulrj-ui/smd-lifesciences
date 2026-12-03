@@ -4,8 +4,10 @@ import { BIOTECH_PRODUCTS } from '@/data/products';
 import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
-  title: 'IVD Raw Materials & Diagnostic Antibody Manufacturer India | Recombinant Antigens & Custom mAbs | SMD Life Sciences',
-  description: 'Bangalore manufacturer & bulk supplier of IVD raw materials, recombinant antigens (HIV, Syphilis, Dengue NS1, Cytokines, Enzymes), and custom monoclonal/rabbit antibodies. 1mg–5mg evaluation vials with Lot CoA, 24–48h express cold-chain across India. Direct domestic pricing vs 4-week import delays.',
+  title: {
+    absolute: 'IVD Raw Materials & Antibody CDMO India | SMD Life Sciences',
+  },
+  description: 'Bangalore manufacturer & bulk supplier of IVD raw materials, recombinant antigens, and custom monoclonal antibodies. 1mg–5mg samples & 24–48h cold-chain CoA.',
   keywords: [
     'In Vitro Diagnostics (IVD)',
     'IVD Raw Materials',

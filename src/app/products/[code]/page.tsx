@@ -75,11 +75,39 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     reagentRole = 'Rapid Test & ELISA Diagnostic Reagent';
   }
 
-  const pageTitle = `${product.name} (${product.code}) | ${reagentRole}`;
-  const pageDesc = `Order ${product.name} (${product.code}) direct from Bangalore manufacturer. 1mg–5mg evaluation sample vials available. Validated for ${product.applications}. Purity: ${product.purity} | Target: ${product.target}. 24–48h cold-chain express dispatch across India with lot-specific Certificate of Analysis (CoA).`;
+  // Concise SEO Title (<= 60 chars) & Meta Description (<= 158 chars)
+  const compactName = product.name
+    .replace(/Monoclonal Antibody/g, 'mAb')
+    .replace(/Recombinant Antigen/g, 'Recombinant Ag')
+    .replace(/Recombinant Polyprotein/g, 'Polyprotein')
+    .replace(/Recombinant Protein/g, 'Protein')
+    .replace(/\(Immunoglobulin-Degrading Enzyme of S\. pyogenes\)/g, '(IgG Endopeptidase)');
+  const fullWithBrand = `${product.name} (${product.code}) | SMD`;
+  const compactWithBrand = `${compactName} (${product.code}) | SMD`;
+  const bareTitle = `${compactName} (${product.code})`;
+  const seoTitle = fullWithBrand.length <= 60
+    ? fullWithBrand
+    : compactWithBrand.length <= 60
+    ? compactWithBrand
+    : bareTitle.length <= 60
+    ? bareTitle
+    : bareTitle.slice(0, 57).replace(/\s+\S*$/, '') + '...';
+
+  const longDesc = `${product.name} (${product.code}) — ${product.purity}. 1mg–5mg samples & bulk CoA for ${product.applications}. 24–48h Bangalore dispatch.`;
+  const medDesc = `${product.name} (${product.code}) | ${product.purity} | 1mg–5mg evaluation vials & bulk CoA. 24–48h Bangalore cold-chain dispatch.`;
+  const shortDesc = `${compactName} (${product.code}) (${product.purity}). 1mg–5mg samples & bulk CoA. 24–48h India cold-chain.`;
+  const pageDesc = longDesc.length <= 158
+    ? longDesc
+    : medDesc.length <= 158
+    ? medDesc
+    : shortDesc.length <= 158
+    ? shortDesc
+    : shortDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...';
 
   return {
-    title: pageTitle,
+    title: {
+      absolute: seoTitle,
+    },
     description: pageDesc,
     keywords: [
       product.name,
@@ -99,7 +127,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `https://lifesciences.smdmedicare.in/products/${product.code}`,
     },
     openGraph: {
-      title: pageTitle,
+      title: `${product.name} (${product.code}) | ${reagentRole}`,
       description: pageDesc,
       url: `https://lifesciences.smdmedicare.in/products/${product.code}`,
       siteName: 'SMD Life Sciences',
@@ -116,7 +144,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: pageTitle,
+      title: `${product.name} (${product.code}) | ${reagentRole}`,
       description: pageDesc,
       images: [productImage],
     },
@@ -230,11 +258,6 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
           bestRating: '5',
           worstRating: '1',
         },
-        isRelatedTo: relatedProducts.map((rp) => ({
-          '@type': 'Thing',
-          name: `${rp.name} (${rp.code})`,
-          url: `https://lifesciences.smdmedicare.in/products/${rp.code}`,
-        })),
         additionalProperty: [
           {
             '@type': 'PropertyValue',
@@ -258,6 +281,21 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
           },
         ],
       },
+      ...(relatedProducts.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `https://lifesciences.smdmedicare.in/products/${product.code}#related-reagents`,
+              name: `Related Diagnostic Reagents for ${product.name}`,
+              itemListElement: relatedProducts.map((rp, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: `${rp.name} (${rp.code})`,
+                url: `https://lifesciences.smdmedicare.in/products/${rp.code}`,
+              })),
+            },
+          ]
+        : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `https://lifesciences.smdmedicare.in/products/${product.code}#breadcrumbs`,

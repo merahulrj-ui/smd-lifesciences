@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://lifesciences.smdmedicare.in'),
   applicationName: 'SMD Life Sciences',
   title: {
-    default: "IVD Raw Materials & Custom Antibody Development India | Recombinant Antigens & mAbs | SMD Life Sciences",
+    default: "IVD Raw Materials & Antibody CDMO | SMD Life Sciences",
     template: "%s | SMD Life Sciences",
   },
-  description: "India's premier manufacturer & CDMO for IVD raw materials, recombinant antigens, monoclonal & polyclonal antibodies, and custom diagnostic reagent development in Bangalore. 1mg–5mg evaluation samples with Lot CoA, 24–48h express cold-chain across India.",
+  description: "Bangalore B2B manufacturer of IVD raw materials, recombinant antigens, and custom monoclonal antibodies. 1mg–5mg samples with Lot CoA & 24–48h dispatch.",
   keywords: [
     "In Vitro Diagnostics (IVD)",
     "IVD Raw Materials",

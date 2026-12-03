@@ -20,14 +20,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Scientific Insight' };
   }
 
-  const desc = art.excerpt || `Technical whitepaper: ${art.title}. Advanced protocols and validation data for diagnostic manufacturers.`;
+  const rawDesc = (art.excerpt || `Technical whitepaper: ${art.title}. Protocols & validation for IVD manufacturers.`).replace(/\s+/g, ' ').trim();
+  const desc = rawDesc.length <= 156 ? rawDesc : rawDesc.slice(0, 153).replace(/\s+\S*$/, '') + '...';
 
-  const cleanTitle = art.title.replace(/\s+/g, ' ').trim();
-  const titleCore = cleanTitle.length > 58 ? cleanTitle.split(/[:|—–]/)[0].trim() : cleanTitle;
-  const pageTitle = `${titleCore} | Protocol & Bench Guide (2026)`;
+  const cleanTitle = art.title
+    .replace(/\s+/g, ' ')
+    .replace(/Monoclonal Antibody/gi, 'mAb')
+    .replace(/Recombinant Antigen(s)?/gi, 'Recombinant Ag$1')
+    .trim();
+  const shortCore = cleanTitle.split(/[:|—–]/)[0].trim();
+  const stripTrailingStop = (s: string) =>
+    s.replace(/\s+(?:and|or|in|on|at|of|for|to|with|&|from|vs\.?|the|a|an|&amp;)$/i, '').trim();
+  let baseTitle = shortCore.length <= 48 ? shortCore : stripTrailingStop(shortCore.slice(0, 48).replace(/\s+\S*$/, ''));
+  baseTitle = stripTrailingStop(baseTitle);
+  const fullTitle = `${baseTitle} | SMD Life Sciences`;
+  const pageTitle = fullTitle.length <= 60 ? fullTitle : `${baseTitle} | SMD Guide`;
 
   return {
-    title: pageTitle,
+    title: {
+      absolute: pageTitle.length <= 60 ? pageTitle : pageTitle.slice(0, 57).replace(/\s+\S*$/, '') + '...',
+    },
     description: desc,
     alternates: {
       canonical: `https://lifesciences.smdmedicare.in/insights/${cleanSlug}`,
@@ -93,7 +105,7 @@ function parseMarkdownToHtml(md: string): string {
   html = html.replace(/^#### (.*$)/gim, '<h4 class="text-base font-bold text-slate-900 mt-6 mb-2 tracking-tight">$1</h4>');
   html = html.replace(/^### (.*$)/gim, '<h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-8 mb-3 tracking-tight">$1</h3>');
   html = html.replace(/^## (.*$)/gim, '<h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200 tracking-tight">$1</h2>');
-  html = html.replace(/^# (.*$)/gim, '<h1 class="text-2xl sm:text-4xl font-extrabold text-slate-950 mt-6 mb-6 tracking-tight leading-tight">$1</h1>');
+  html = html.replace(/^# (.*$)/gim, '<h2 class="text-xl sm:text-3xl font-extrabold text-slate-950 mt-6 mb-4 pb-2 border-b border-slate-200 tracking-tight leading-tight">$1</h2>');
 
   // 4. Horizontal Rule
   html = html.replace(/^---$/gm, '<hr class="my-8 border-slate-200" />');

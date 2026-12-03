@@ -4,8 +4,10 @@ import { BIOTECH_PRODUCTS } from '@/data/products';
 import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
-  title: 'Diagnostic Monoclonal Antibodies Supplier India (Matched Pairs & Bulk CoA)',
-  description: 'Direct B2B diagnostic monoclonal antibody supplier in India (Bangalore). High-affinity matched antibody pairs for Lateral Flow rapid tests and ELISA (Troponin I, Dengue NS1, Malaria Pf/Pv, HIV, HCG, Syphilis). Request 1mg–5mg evaluation samples with lot-specific CoA.',
+  title: {
+    absolute: 'Diagnostic Monoclonal Antibodies India | SMD Life Sciences',
+  },
+  description: 'Direct B2B monoclonal antibody supplier in India: matched pairs for Troponin I, Dengue NS1, Malaria, HIV & hCG rapid tests. 1mg–5mg sample vials & Lot CoA.',
   keywords: [
     'monoclonal antibody supplier india',
     'diagnostic antibody supplier india',

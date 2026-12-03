@@ -3,8 +3,10 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Diagnostic CDMO Services India | Rapid Test & ELISA Development',
-  description: 'Specialized Contract Development and Manufacturing Organization (CDMO) in Bangalore for IVD companies. End-to-end rapid lateral flow and ELISA assay development, antibody pairing, and commercial scale-up.',
+  title: {
+    absolute: 'Diagnostic CDMO Services India | Rapid Test & ELISA',
+  },
+  description: 'Bangalore CDMO for IVD companies: rapid lateral flow & ELISA assay development, hybridoma generation, matched antibody pairs, and scale-up manufacturing.',
   keywords: [
     'CDMO diagnostic development India',
     'IVD CDMO services Bangalore',

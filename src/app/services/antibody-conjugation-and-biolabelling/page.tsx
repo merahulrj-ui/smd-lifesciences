@@ -3,8 +3,10 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Custom Antibody Conjugation & Bioconjugation Services India | Gold Nanoparticle, HRP & Biotin Labelling',
-  description: 'Bangalore CDMO for custom antibody conjugation & biolabelling: 40nm colloidal gold nanoparticle conjugation for rapid test cassettes, HRP & ALP labelling for high-sensitivity ELISA, NHS-Biotinylation, fluorophore/FITC, and magnetic/latex bead conjugation. 24–48h express cold-chain across India.',
+  title: {
+    absolute: 'Custom Antibody Conjugation Services India | SMD Biologics',
+  },
+  description: 'Bangalore CDMO for 40nm colloidal gold conjugation, HRP/ALP enzyme labelling, NHS-biotinylation, FITC & latex/magnetic bead coupling. 24–48h cold-chain.',
   keywords: [
     'antibody conjugation services india',
     'custom bioconjugation services',

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & Commercial Supply Agreements',
+  title: 'Terms of Service & Supply',
   description: 'Terms of service, reagent evaluation sample conditions, commercial manufacturing supply terms, and CDMO milestone agreements at SMD Life Sciences.',
   alternates: {
     canonical: 'https://lifesciences.smdmedicare.in/terms',

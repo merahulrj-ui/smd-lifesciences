@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { STATIC_INSIGHTS } from '@/data/insights';
 
 export const metadata: Metadata = {
-  title: 'IVD Assay Development Whitepapers, Antibody Pairing & SOPs',
-  description: 'Technical whitepapers, lateral flow nitrocellulose coating SOPs, 40nm colloidal gold conjugation protocols, and monoclonal antibody pairing benchmarks for IVD manufacturers.',
+  title: {
+    absolute: 'IVD Assay Whitepapers & Wet-Lab SOPs | SMD Life Sciences',
+  },
+  description: 'Technical whitepapers, lateral flow nitrocellulose coating SOPs, 40nm colloidal gold conjugation guides & mAb pairing benchmarks for IVD manufacturers.',
   keywords: [
     'IVD raw materials for immunoassay manufacturing',
     'lateral flow assay development protocols',

@@ -3,8 +3,10 @@ import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
-  title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol)',
-  description: 'High-titer custom rabbit polyclonal antibody production in Bangalore. Standard 70-day and express 45-day protocols, antigen-affinity purification, ELISA titer >= 1:128,000 guarantee. Fast 24–48h cold-chain dispatch across India. Request instant B2B quote.',
+  title: {
+    absolute: 'Custom Rabbit Polyclonal Antibody Production (45 Days)',
+  },
+  description: 'High-titer custom rabbit polyclonal antibody production in Bangalore. 45-day & 70-day protocols, ELISA titer >= 1:128,000 guarantee & antigen affinity.',
   keywords: [
     'custom rabbit antibody production',
     'custom rabbit polyclonal antibody',
