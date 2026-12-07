@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import { trackGaEvent } from '@/lib/analytics';
 
 const SCRIPT_PATTERN = /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>|<[^>]+>|javascript:|data:\s*text\/html|on\w+\s*=/i;
 
@@ -66,6 +67,11 @@ export default function ContactForm() {
       });
 
       if (res.ok) {
+        trackGaEvent('generate_lead', {
+          form_name: 'contact_page_form',
+          service_type: serviceType,
+          country,
+        });
         setStatus('success');
         setName('');
         setEmail('');

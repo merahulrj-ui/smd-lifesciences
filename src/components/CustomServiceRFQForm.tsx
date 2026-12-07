@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { trackGaEvent } from '@/lib/analytics';
 
 const SCRIPT_PATTERN = /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>|<[^>]+>|javascript:|data:\s*text\/html|on\w+\s*=/i;
 
@@ -11,7 +12,11 @@ export default function CustomServiceRFQForm() {
     email: '',
     phone: '',
     service_type: 'Custom Monoclonal Antibody (Hybridoma)',
-    target_and_volume: '',
+    antigen: '',
+    host: 'Mouse Hybridoma',
+    application: 'Lateral Flow Rapid Test',
+    quantity: '2–10 mg Pilot Validation',
+    timeline: 'Standard (12–16 Weeks)',
     project_notes: '',
     _anti_bot_trap: '',
   });
@@ -50,7 +55,11 @@ export default function CustomServiceRFQForm() {
       formData.company,
       formData.email,
       formData.phone,
-      formData.target_and_volume,
+      formData.antigen,
+      formData.host,
+      formData.application,
+      formData.quantity,
+      formData.timeline,
       formData.project_notes,
     ];
 
@@ -75,7 +84,7 @@ export default function CustomServiceRFQForm() {
         email: formData.email,
         phone: formData.phone,
         inquiry_type: formData.service_type,
-        message: `[Target & Volume: ${formData.target_and_volume}] Notes: ${formData.project_notes}`,
+        message: `[Antigen: ${formData.antigen || 'Not Specified'} | Host: ${formData.host} | App: ${formData.application} | Qty: ${formData.quantity} | Timeline: ${formData.timeline}] Notes: ${formData.project_notes}`,
         _anti_bot_trap: formData._anti_bot_trap,
       };
 
@@ -90,6 +99,12 @@ export default function CustomServiceRFQForm() {
         throw new Error(data.error || 'Failed to submit proposal request.');
       }
 
+      trackGaEvent('generate_lead', {
+        form_name: 'custom_service_rfq',
+        service_type: formData.service_type,
+        host_species: formData.host,
+        application: formData.application,
+      });
       setIsSuccess(true);
     } catch (err: any) {
       setErrorMessage(err.message || 'Error submitting request. Please contact info@smdmedicare.in directly.');
@@ -221,7 +236,7 @@ export default function CustomServiceRFQForm() {
           </div>
         </div>
 
-        {/* Row 3: Service Type & Target */}
+        {/* Row 3: Service Type & Target Antigen */}
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -251,16 +266,110 @@ export default function CustomServiceRFQForm() {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Target Analyte / Scale <span className="text-slate-400 font-normal">(Optional)</span>
+              Target Antigen / Immunogen <span className="text-red-500">*</span>
             </label>
             <input 
               type="text" 
-              name="target_and_volume" 
-              value={formData.target_and_volume}
+              name="antigen" 
+              value={formData.antigen}
               onChange={handleChange}
-              maxLength={60}
+              required
+              placeholder="e.g. Recombinant Protein / Peptide / Hapten"
+              maxLength={80}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition-colors"
             />
+          </div>
+        </div>
+
+        {/* Row 4: Host Species & Target Application */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              Preferred Host Species
+            </label>
+            <div className="relative">
+              <select
+                name="host"
+                value={formData.host}
+                onChange={handleChange}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition-colors appearance-none cursor-pointer"
+              >
+                <option value="Mouse Hybridoma">Mouse (Balb/c Hybridoma)</option>
+                <option value="Rabbit">Rabbit (mAb / Polyclonal)</option>
+                <option value="Recombinant / Phage Display">Recombinant / Undecided — Need Advice</option>
+              </select>
+              <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                <i className="fas fa-chevron-down"></i>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              Primary Assay Application
+            </label>
+            <div className="relative">
+              <select
+                name="application"
+                value={formData.application}
+                onChange={handleChange}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition-colors appearance-none cursor-pointer"
+              >
+                <option value="Lateral Flow Rapid Test">Lateral Flow Rapid Test (Matched Pair)</option>
+                <option value="Sandwich ELISA">Sandwich / Direct ELISA</option>
+                <option value="CLIA / Fluorescent FIA">CLIA / Europium Quantitative FIA</option>
+                <option value="Western Blot / IHC">Western Blot / IHC</option>
+                <option value="Research / Other Assay">Other Diagnostic / R&amp;D Assay</option>
+              </select>
+              <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                <i className="fas fa-chevron-down"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Row 5: Quantity & Target Timeline */}
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              Estimated Quantity Required
+            </label>
+            <div className="relative">
+              <select
+                name="quantity"
+                value={formData.quantity}
+                onChange={handleChange}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition-colors appearance-none cursor-pointer"
+              >
+                <option value="2–10 mg Pilot Validation">2 – 10 mg (Pilot Feasibility / Assay Trials)</option>
+                <option value="10–50 mg Pre-Commercial">10 – 50 mg (Pre-Commercial Kit Validation)</option>
+                <option value="100 mg – 1 g+ Bulk Supply">100 mg – 1 g+ (Commercial IVD Bioreactor Scale)</option>
+              </select>
+              <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                <i className="fas fa-chevron-down"></i>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              Target Project Timeline
+            </label>
+            <div className="relative">
+              <select
+                name="timeline"
+                value={formData.timeline}
+                onChange={handleChange}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition-colors appearance-none cursor-pointer"
+              >
+                <option value="Express (9–10 Weeks)">Express Fast-Track (9 – 10 Weeks)</option>
+                <option value="Standard (12–16 Weeks)">Standard 4-Phase (12 – 16 Weeks)</option>
+                <option value="Flexible / Pipeline Planning">Flexible / Annual R&amp;D Pipeline</option>
+              </select>
+              <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                <i className="fas fa-chevron-down"></i>
+              </span>
+            </div>
           </div>
         </div>
 

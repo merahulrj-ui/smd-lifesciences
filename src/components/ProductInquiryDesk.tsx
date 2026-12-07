@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { trackGaEvent } from '@/lib/analytics';
 
 interface ProductInquiryDeskProps {
   product: {
@@ -93,6 +94,12 @@ export default function ProductInquiryDesk({ product, matchedPair }: ProductInqu
         throw new Error(data.error || 'Failed to submit request. Please try again.');
       }
 
+      trackGaEvent('generate_lead', {
+        form_name: 'product_inquiry_desk',
+        inquiry_type: inquiryType,
+        product_code: product.code,
+        application: formData.application,
+      });
       setIsSuccess(true);
     } catch (err: any) {
       setErrorMessage(err.message || 'Error submitting request. Please contact info@smdmedicare.in directly.');

@@ -251,13 +251,6 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
             returnFees: 'https://schema.org/FreeReturn',
           },
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '34',
-          bestRating: '5',
-          worstRating: '1',
-        },
         additionalProperty: [
           {
             '@type': 'PropertyValue',

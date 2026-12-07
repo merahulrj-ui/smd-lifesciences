@@ -8,6 +8,7 @@ import MobileDrawer from "@/components/MobileDrawer";
 import BottomNav from "@/components/BottomNav";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingHospitalStore from "@/components/FloatingHospitalStore";
+import GaConversionListener from "@/components/GaConversionListener";
 import SearchModal from "@/components/SearchModal";
 import FontAwesomeLoader from "@/components/FontAwesomeLoader";
 import { UIProvider } from "@/context/UIContext";
@@ -205,7 +206,7 @@ export default function RootLayout({
         {/* Google Analytics 4 (GA4) */}
         <Script
           strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-FW99VYTX2H"
+          src="https://www.googletagmanager.com/gtag/js?id=G-HENBFPSG5V"
         />
         <Script
           id="google-analytics"
@@ -215,7 +216,7 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-FW99VYTX2H', {
+              gtag('config', 'G-HENBFPSG5V', {
                 page_path: window.location.pathname,
               });
             `,
@@ -225,6 +226,7 @@ export default function RootLayout({
       <body className={`${roboto.className} ${roboto.variable} font-sans antialiased bg-slate-50 text-slate-900 flex flex-col min-h-screen`}>
         <UIProvider>
           <FontAwesomeLoader />
+          <GaConversionListener />
           <Navbar />
           <MobileDrawer />
           <SearchModal />

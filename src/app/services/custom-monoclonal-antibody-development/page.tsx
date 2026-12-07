@@ -4,17 +4,16 @@ import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom Monoclonal Antibody & Rabbit mAb Development India',
+    absolute: 'Custom Monoclonal Antibody Development India | SMD',
   },
-  description: 'Turnkey custom rabbit mAb & murine hybridoma development in Bangalore. Sub-nanomolar affinity, matched pair screening & 100% client IP ownership.',
+  description: 'Custom monoclonal antibody development in India (Bangalore): hybridoma mAb generation, matched pair screening, >95% purity & 100% client IP ownership.',
   keywords: [
-    'custom rabbit monoclonal antibodies',
-    'custom rabbit monoclonal antibody',
-    'custom monoclonal antibody development india',
+    'custom monoclonal antibody development India',
+    'custom monoclonal antibody development',
     'custom monoclonal antibody production service',
-    'monoclonal antibody production service',
-    'custom monoclonal antibodies',
-    'hybridoma development service bangalore',
+    'monoclonal antibody production service india',
+    'custom monoclonal antibodies bangalore',
+    'hybridoma development service india',
     'IVD monoclonal antibody manufacturer',
     'matched antibody pair development',
     'monoclonal antibody contract research',
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
     canonical: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
   },
   openGraph: {
-    title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India',
-    description: '4-Phase milestone-based custom rabbit monoclonal & murine hybridoma antibody generation with guaranteed titer (>= 1:128,000), 2-5 validated clones, and 100% client IP assignment in Bangalore.',
+    title: 'Custom Monoclonal Antibody Development India | SMD',
+    description: '4-Phase milestone-based hybridoma monoclonal antibody generation with guaranteed titer (>= 1:128,000), 2-5 validated clones, and 100% client IP in Bangalore.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
@@ -42,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Monoclonal Antibody Development & Rabbit mAb Production India',
-    description: 'Milestone-based hybridoma & rabbit mAb generation, matched pair screening for lateral flow & ELISA, and Protein A purification in Bangalore.',
+    title: 'Custom Monoclonal Antibody Development India | SMD',
+    description: 'Milestone-based hybridoma mAb generation, matched pair screening for lateral flow & ELISA, and Protein A purification in Bangalore.',
     images: ['https://lifesciences.smdmedicare.in/images/biotech_microplate_assay.webp'],
   },
 };
@@ -158,6 +157,38 @@ const serviceSchema = {
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'We guarantee an ELISA titer of at least 1:128,000 against the target antigen before proceeding to cell fusion. If the titer does not meet benchmark criteria, booster regimens are extended or the project is halted with zero financial liability for subsequent unperformed phases.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What determines the cost and timeline of a custom monoclonal antibody project?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Project cost and duration depend primarily on five parameters: immunogen preparation (client-supplied protein vs de novo recombinant antigen synthesis), host selection, screening matrix (single indirect ELISA vs matched pair lateral flow cross-blocking), total subcloned cell lines requested (2 vs 5 clones), and downstream scale-up volume.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How much antigen or immunogen do we need to supply to start?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Typically 1.5 to 3 mg of purified protein (>=85% purity, concentration >=0.5 mg/mL) is sufficient for immunization, booster shots, and ELISA screening. If you only have an amino acid sequence or Accession ID, our Bangalore molecular biology team can express the recombinant antigen in-house.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do you perform counter-screening against cross-reactive pathogens or isoforms?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. During Phase 2 supernatant screening, positive clones can be counter-screened against homologous human serum proteins, related serotypes (e.g., Zika NS1 vs Dengue NS1), or tag proteins (His/GST/MBP) to isolate clones with zero non-specific cross-reactivity.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How are final hybridoma cell lines and purified mAbs delivered across India?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Purified antibodies (2–10 mg or bulk grams) are shipped in validated 2–8°C / -20°C cold-chain transit shippers with SDS-PAGE and CoA reports within 24–48 hours. Cryopreserved hybridoma cell lines can be transferred via dry-ice cryogenic shippers or maintained safely in our master cell bank.',
           },
         },
       ],
@@ -291,7 +322,7 @@ export default function CustomMonoclonalServicePage() {
                 href="#rfq-section"
                 className="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm shadow-lg shadow-orange-600/30 transition-all flex items-center gap-2"
               >
-                <span>Request Project Proposal</span>
+                <span>Request Custom Quote</span>
                 <i className="fa-solid fa-arrow-down text-xs"></i>
               </a>
               <a 
@@ -473,11 +504,69 @@ export default function CustomMonoclonalServicePage() {
               </div>
             </div>
 
+            {/* Cost & Timeline Drivers Section */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-orange-600">Transparent Milestone Quoting</span>
+                  <h2 className="text-xl font-bold text-slate-900 mt-1">
+                    What Custom mAb Cost &amp; Timeline Depend On
+                  </h2>
+                </div>
+                <a
+                  href="#rfq-section"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold text-xs border border-orange-200 transition-colors shrink-0"
+                >
+                  <span>Request Custom Quote</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4 text-xs">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                    <i className="fa-solid fa-dna text-orange-600"></i>
+                    1. Immunogen Source &amp; Conjugation
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Client-supplied purified protein allows immediate immunization, whereas de novo synthetic peptide design with KLH/BSA carrier coupling or recombinant antigen expression adds Phase 0 prep.
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                    <i className="fa-solid fa-layer-group text-orange-600"></i>
+                    2. Screening &amp; Matched Pair Complexity
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Standard single-target indirect ELISA screening takes less QC time than combinatorial epitope binning for non-competing Capture + 40nm Gold Detector pairs on nitrocellulose strips.
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                    <i className="fa-solid fa-vials text-orange-600"></i>
+                    3. Final Clone Count &amp; Purification Scale
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Pricing scales transparently by the number of stable subcloned cell lines banked (e.g., 2 vs 5 clones), purified yield tier (2–10 mg pilot vs gram-scale bioreactor), and endotoxin specification.
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                    <i className="fa-solid fa-clock text-orange-600"></i>
+                    4. Standard vs Express Immunization
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    Standard 4-phase murine protocols run 12–16 weeks to maximize affinity maturation; express adjuvants compress early immunization schedules to 9–10 weeks for urgent R&amp;D launches.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Technical FAQ Accordion */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
                 <i className="fa-solid fa-circle-question text-orange-600"></i>
-                Frequently Asked Technical Questions
+                Frequently Asked Technical &amp; Commercial Questions
               </h2>
               
               <div className="space-y-3">
@@ -520,6 +609,77 @@ export default function CustomMonoclonalServicePage() {
                     We guarantee an ELISA titer of at least 1:128,000 against the target antigen before proceeding to cell fusion. If the titer does not meet benchmark criteria, booster regimens are extended or the project is halted with zero financial liability for subsequent unperformed phases.
                   </p>
                 </details>
+
+                <details className="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+                  <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-xs sm:text-sm">
+                    <span>What determines the cost and timeline of a custom monoclonal antibody project?</span>
+                    <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                  </summary>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                    Project cost and duration depend primarily on five parameters: immunogen preparation (client-supplied protein vs de novo recombinant antigen synthesis), host selection, screening matrix (single indirect ELISA vs matched pair lateral flow cross-blocking), total subcloned cell lines requested (2 vs 5 clones), and downstream scale-up volume.
+                  </p>
+                </details>
+
+                <details className="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+                  <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-xs sm:text-sm">
+                    <span>How much antigen or immunogen do we need to supply to start?</span>
+                    <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                  </summary>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                    Typically 1.5 to 3 mg of purified protein (&ge;85% purity, concentration &ge;0.5 mg/mL) is sufficient for immunization, booster shots, and ELISA screening. If you only have an amino acid sequence or Accession ID, our Bangalore molecular biology team can express the recombinant antigen in-house.
+                  </p>
+                </details>
+
+                <details className="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+                  <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-xs sm:text-sm">
+                    <span>Do you perform counter-screening against cross-reactive pathogens or isoforms?</span>
+                    <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                  </summary>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                    Yes. During Phase 2 supernatant screening, positive clones can be counter-screened against homologous human serum proteins, related serotypes (e.g., Zika NS1 vs Dengue NS1), or tag proteins (His/GST/MBP) to isolate clones with zero non-specific cross-reactivity.
+                  </p>
+                </details>
+
+                <details className="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+                  <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-xs sm:text-sm">
+                    <span>How are final hybridoma cell lines and purified mAbs delivered across India?</span>
+                    <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                  </summary>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                    Purified antibodies (2–10 mg or bulk grams) are shipped in validated 2–8°C / -20°C cold-chain transit shippers with SDS-PAGE and CoA reports within 24–48 hours. Cryopreserved hybridoma cell lines can be transferred via dry-ice cryogenic shippers or maintained safely in our master cell bank.
+                  </p>
+                </details>
+              </div>
+            </div>
+
+            {/* Bottom Closing Request Quote CTA */}
+            <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-orange-950 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-orange-400 block mb-1">
+                  Start Under Mutual NDA &bull; Electronic City, Bangalore
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white mb-1.5">
+                  Ready to Scope Your Custom Monoclonal Antibody Project?
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                  Share your target antigen, host preference, and assay application to receive a milestone-based technical proposal within 48 hours.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <a
+                  href="#rfq-section"
+                  className="px-5 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow-lg shadow-orange-600/30 transition-all text-center whitespace-nowrap"
+                >
+                  Request Custom Quote &rarr;
+                </a>
+                <a
+                  href="https://wa.me/919555422455?text=Hello%20SMD%20Life%20Sciences,%20please%20share%20a%20custom%20monoclonal%20antibody%20development%20proposal."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition-all text-center whitespace-nowrap"
+                >
+                  💬 WhatsApp Lab Desk
+                </a>
               </div>
             </div>
 
