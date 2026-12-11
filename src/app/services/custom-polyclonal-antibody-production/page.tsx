@@ -285,7 +285,7 @@ export default function CustomPolyclonalServicePage() {
         <div className="grid lg:grid-cols-3 gap-12">
           
           {/* Main 2 Columns */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="lg:col-span-2 space-y-12 min-w-0">
             
             {/* Overview Section */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">

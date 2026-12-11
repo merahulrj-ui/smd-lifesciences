@@ -86,7 +86,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const fullWithBrand = `${product.name} (${product.code}) | SMD`;
   const compactWithBrand = `${compactName} (${product.code}) | SMD`;
   const bareTitle = `${compactName} (${product.code})`;
-  const seoTitle = fullWithBrand.length <= 60
+  // Buyer-intent titles first: B2B searches look like "hiv recombinant antigen supplier india"
+  const supplierFull = `${product.name} Supplier India | ${product.code}`;
+  const supplierCompact = `${compactName} Supplier India | ${product.code}`;
+  const seoTitle = supplierFull.length <= 60
+    ? supplierFull
+    : supplierCompact.length <= 60
+    ? supplierCompact
+    : fullWithBrand.length <= 60
     ? fullWithBrand
     : compactWithBrand.length <= 60
     ? compactWithBrand

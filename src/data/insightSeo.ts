@@ -59,7 +59,7 @@ export const INSIGHT_SEO: Record<string, { title: string; description?: string }
 
   // Restored IVD whitepapers
   'hiv-1-2-p24-fourth-generation-rapid-test-recombinant-antigens': {
-    title: 'HIV 1/2 Recombinant Antigens & p24 Antibodies Supplier',
+    title: 'HIV 1/2 Recombinant Antigen & p24 Antibody Supplier India',
     description:
       'HIV 1/2 recombinant antigens and anti-p24 antibody pairs for 4th-generation rapid tests and ELISA, made by a Bangalore IVD raw material maker.',
   },

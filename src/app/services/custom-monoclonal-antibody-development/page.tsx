@@ -4,11 +4,16 @@ import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom Monoclonal Antibody Development India | SMD',
+    absolute: 'Custom Rabbit & Mouse Monoclonal Antibody Service India',
   },
-  description: 'Custom monoclonal antibody development in India (Bangalore): hybridoma mAb generation, matched pair screening, >95% purity & 100% client IP ownership.',
+  description: 'Custom rabbit & mouse monoclonal antibody development in Bangalore: guaranteed titer ≥ 1:256,000, matched pairs for LFA & ELISA, 100% client IP.',
   keywords: [
     'custom monoclonal antibody development India',
+    'custom rabbit monoclonal antibody',
+    'custom rabbit monoclonal antibodies',
+    'custom rabbit monoclonal antibody development',
+    'rabbit monoclonal antibody service india',
+    'custom mouse monoclonal antibody service',
     'custom monoclonal antibody development',
     'custom monoclonal antibody production service',
     'monoclonal antibody production service india',
@@ -24,8 +29,8 @@ export const metadata: Metadata = {
     canonical: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
   },
   openGraph: {
-    title: 'Custom Monoclonal Antibody Development India | SMD',
-    description: '4-Phase milestone-based hybridoma monoclonal antibody generation with guaranteed titer (>= 1:256,000), 2-5 validated clones, and 100% client IP in Bangalore.',
+    title: 'Custom Rabbit & Mouse Monoclonal Antibody Development India',
+    description: '4-Phase milestone-based rabbit & mouse monoclonal antibody generation with guaranteed titer (>= 1:256,000), 2-5 validated clones, and 100% client IP in Bangalore.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
@@ -41,8 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Monoclonal Antibody Development India | SMD',
-    description: 'Milestone-based hybridoma mAb generation, matched pair screening for lateral flow & ELISA, and Protein A purification in Bangalore.',
+    title: 'Custom Rabbit & Mouse Monoclonal Antibody Development India',
+    description: 'Milestone-based rabbit & mouse mAb generation, matched pair screening for lateral flow & ELISA, and Protein A purification in Bangalore.',
     images: ['https://lifesciences.smdmedicare.in/images/biotech_microplate_assay.webp'],
   },
 };
@@ -54,11 +59,12 @@ const serviceSchema = {
       '@type': 'Service',
       '@id': 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development#service',
       name: 'Custom Monoclonal Antibody Development Service',
+      alternateName: ['Custom Rabbit Monoclonal Antibody Development', 'Custom Mouse Monoclonal Antibody Development'],
       serviceType: 'Contract Research & Development (CRO/CDMO)',
       provider: {
         '@id': 'https://lifesciences.smdmedicare.in/#organization',
       },
-      description: 'Phased milestone-based custom monoclonal antibody development using murine hybridoma technology for IVD kit manufacturers, diagnostic assay developers, and biotech researchers.',
+      description: 'Phased milestone-based custom rabbit and mouse monoclonal antibody development for IVD kit manufacturers, diagnostic assay developers, and biotech researchers.',
       areaServed: ['IN', 'US', 'GB', 'AE', 'DE', 'FR', 'JP', 'SG'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -69,7 +75,7 @@ const serviceSchema = {
             itemOffered: {
               '@type': 'Service',
               name: 'Phase 1: Antigen Immunization & Titer Verification',
-              description: 'Balb/c mouse immunization with guaranteed ELISA titer >= 1:256,000 before proceeding to fusion.',
+              description: 'Rabbit or Balb/c mouse immunization with guaranteed ELISA titer >= 1:256,000 before proceeding to fusion.',
             },
           },
           {
@@ -133,6 +139,14 @@ const serviceSchema = {
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'The complete 4-phase hybridoma monoclonal antibody development project typically takes 120 to 180 days. The exact timeline depends on the antigen, the number of clones required and the screening criteria, and is confirmed in your project proposal.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do you develop custom rabbit monoclonal antibodies?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. We develop both custom rabbit and custom mouse monoclonal antibodies in-house in Bangalore. Rabbit monoclonals are often the better choice for small molecules, haptens, peptides and targets that are conserved in mice, while mouse hybridoma remains the standard for most IVD protein targets. Rabbit projects follow the same milestone structure and typically take 120 to 180 days, depending on the antigen and screening criteria.',
           },
         },
         {
@@ -299,18 +313,18 @@ export default function CustomMonoclonalServicePage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold mb-6">
               <i className="fa-solid fa-flask-vial"></i>
-              <span>Milestone-Based Hybridoma Development &bull; 100% Client IP</span>
+              <span>Rabbit &amp; Mouse Monoclonals &bull; 100% Client IP</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Custom Monoclonal Antibody <br />
+              Custom Rabbit &amp; Mouse Monoclonal Antibody <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-400">
                 Development &amp; Scale-Up Services
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              From antigen design and mouse immunization to high-throughput hybridoma screening and bioreactor scale-up. Engineered specifically for IVD rapid test manufacturers, high-sensitivity ELISA developers, and biopharma researchers.
+              From antigen design and rabbit or mouse immunization to high-throughput clone screening and bioreactor scale-up. Engineered specifically for IVD rapid test manufacturers, high-sensitivity ELISA developers, and biopharma researchers.
             </p>
 
             <div className="flex flex-wrap gap-4 items-center">
@@ -361,7 +375,7 @@ export default function CustomMonoclonalServicePage() {
         <div className="grid lg:grid-cols-3 gap-12">
           
           {/* Main 2 Columns */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="lg:col-span-2 space-y-12 min-w-0">
             
             {/* Overview Section */}
             <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
@@ -370,7 +384,7 @@ export default function CustomMonoclonalServicePage() {
                 Precision Monoclonal Antibody Development
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                SMD Life Sciences offers high-affinity murine monoclonal antibody development designed from the ground up for diagnostic and therapeutic diagnostic applications. Whether you require antibodies for a novel infectious biomarker, a steroid hormone, or a critical cardiac protein, our hybridoma platform delivers stable, high-affinity clones with validated sensitivity and lot-to-lot reproducibility.
+                SMD Life Sciences offers high-affinity rabbit and mouse monoclonal antibody development designed from the ground up for diagnostic and therapeutic diagnostic applications. Whether you require antibodies for a novel infectious biomarker, a steroid hormone, or a critical cardiac protein, our clone development platform delivers stable, high-affinity clones with validated sensitivity and lot-to-lot reproducibility.
               </p>
               <div className="grid sm:grid-cols-2 gap-4 text-xs mt-6">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
@@ -392,6 +406,66 @@ export default function CustomMonoclonalServicePage() {
                   </p>
                 </div>
               </div>
+            </div>
+
+            {/* Rabbit vs Mouse Monoclonal */}
+            <div id="rabbit-monoclonal" className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm scroll-mt-28">
+              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">Host Selection</span>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1 mb-3">
+                Custom Rabbit Monoclonal Antibodies vs Mouse Monoclonals
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                We develop both custom rabbit monoclonal antibodies and mouse monoclonal antibodies in-house in Bangalore, under the same milestone structure, titer guarantee and 100% client IP terms. Our scientists recommend the host after reviewing your antigen and assay format, so you do not pay for a route that is unlikely to work.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-xs sm:text-sm text-left">
+                  <thead className="bg-slate-50 text-slate-900">
+                    <tr>
+                      <th className="p-3 font-bold">Parameter</th>
+                      <th className="p-3 font-bold">Custom Rabbit Monoclonal</th>
+                      <th className="p-3 font-bold">Custom Mouse Monoclonal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-slate-200">
+                      <td className="p-3 font-semibold text-slate-900">Best suited for</td>
+                      <td className="p-3 text-slate-700">Small molecules, haptens, peptides, phospho-sites and targets conserved in mice</td>
+                      <td className="p-3 text-slate-700">Most IVD protein antigens, infectious-disease markers and cardiac proteins</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="p-3 font-semibold text-slate-900">Immune response to mouse-conserved targets</td>
+                      <td className="p-3 text-slate-700">Strong: rabbit is evolutionarily distant from mouse and human</td>
+                      <td className="p-3 text-slate-700">Weak: tolerance to self-like epitopes can limit hits</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="p-3 font-semibold text-slate-900">Typical affinity</td>
+                      <td className="p-3 text-slate-700">High-affinity IgG clones are common</td>
+                      <td className="p-3 text-slate-700">High affinity with good screening; well-established route</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="p-3 font-semibold text-slate-900">IVD format fit</td>
+                      <td className="p-3 text-slate-700">LFA, ELISA, CLIA and IHC</td>
+                      <td className="p-3 text-slate-700">LFA, ELISA, CLIA; widest history in rapid tests</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="p-3 font-semibold text-slate-900">Guaranteed titer before cloning</td>
+                      <td className="p-3 text-slate-700">≥ 1:256,000</td>
+                      <td className="p-3 text-slate-700">≥ 1:256,000</td>
+                    </tr>
+                    <tr className="border-t border-slate-200">
+                      <td className="p-3 font-semibold text-slate-900">Typical project delivery</td>
+                      <td className="p-3 text-slate-700">120 – 180 days (project-dependent)</td>
+                      <td className="p-3 text-slate-700">120 – 180 days (project-dependent)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-slate-500 mt-4">
+                Need polyclonal sera instead? See our{' '}
+                <Link href="/services/custom-polyclonal-antibody-production" className="text-orange-600 font-semibold hover:underline">custom rabbit polyclonal antibody production</Link>{' '}
+                service, or read the{' '}
+                <Link href="/insights/custom-rabbit-monoclonal-antibody-production-india-guide" className="text-orange-600 font-semibold hover:underline">rabbit vs mouse monoclonal technical guide</Link>.
+              </p>
             </div>
 
             {/* 4-Phase Milestone Workflow */}
@@ -570,6 +644,16 @@ export default function CustomMonoclonalServicePage() {
                   </summary>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
                     The complete 4-phase hybridoma monoclonal antibody development project typically takes 120 to 180 days. The exact timeline depends on the antigen, the number of clones required and the screening criteria, and is confirmed in your project proposal.
+                  </p>
+                </details>
+
+                <details className="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+                  <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-xs sm:text-sm">
+                    <span>Do you develop custom rabbit monoclonal antibodies?</span>
+                    <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                  </summary>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                    Yes. We develop both custom rabbit and custom mouse monoclonal antibodies in-house in Bangalore. Rabbit monoclonals are often the better choice for small molecules, haptens, peptides and targets that are conserved in mice, while mouse hybridoma remains the standard for most IVD protein targets. Rabbit projects follow the same milestone structure and typically take 120 to 180 days, depending on the antigen and screening criteria.
                   </p>
                 </details>
 

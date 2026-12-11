@@ -5,9 +5,9 @@ import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Bulk IVD Raw Materials & Antigens India | SMD Life Sciences',
+    absolute: 'Bulk IVD Raw Materials & Antigen Supplier India | SMD',
   },
-  description: 'B2B supplier of IVD raw materials in Bangalore: high-purity recombinant antigens, matched monoclonal pairs & lateral flow reagents with Lot CoA.',
+  description: 'Bulk IVD antigen & raw material supplier in Bangalore: recombinant antigens, matched monoclonal pairs & lateral flow reagents with lot CoA.',
   keywords: [
     'bulk ivd antigen supplier',
     'diagnostic antibody supplier india',
@@ -166,7 +166,7 @@ export default function IvdRawMaterialsPage() {
               B2B Diagnostic Sourcing Hub &bull; Bangalore, India
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mb-6">
-              IVD Raw Materials Manufacturer &amp; Supplier in <span className="text-orange-600">India</span>
+              IVD Raw Materials &amp; Bulk Antigen Supplier in <span className="text-orange-600">India</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
               High-purity biological raw materials engineered specifically for In Vitro Diagnostic (IVD) test kit manufacturers. From recombinant antigens and matched monoclonal antibodies to 40nm colloidal gold conjugates, we deliver dependable batch consistency with full Certificate of Analysis (CoA) verification.
