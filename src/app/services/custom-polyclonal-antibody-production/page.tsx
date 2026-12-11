@@ -4,9 +4,9 @@ import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom Rabbit Polyclonal Antibody Production (45 Days)',
+    absolute: 'Custom Rabbit Polyclonal Antibody Production India',
   },
-  description: 'High-titer custom rabbit polyclonal antibody production in Bangalore. 45-day & 70-day protocols, ELISA titer >= 1:128,000 guarantee & antigen affinity.',
+  description: 'Custom rabbit polyclonal antibody production in Bangalore with a guaranteed ELISA titer of 1:256,000 or higher, antigen-affinity purification and full QC.',
   keywords: [
     'custom rabbit antibody production',
     'custom rabbit polyclonal antibody',
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     canonical: 'https://lifesciences.smdmedicare.in/services/custom-polyclonal-antibody-production',
   },
   openGraph: {
-    title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol)',
-    description: 'Guaranteed ELISA titer (>= 1:128,000) custom rabbit and mouse polyclonal antibody production with protein A and antigen-affinity purification in Bangalore. Express 45-day protocol available.',
+    title: 'Custom Rabbit & Polyclonal Antibody Production India',
+    description: 'Guaranteed ELISA titer (>= 1:256,000) custom rabbit and mouse polyclonal antibody production with protein A and antigen-affinity purification in Bangalore. Typical delivery 70-100 days.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-polyclonal-antibody-production',
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Rabbit & Polyclonal Antibody Production India (45-Day Protocol)',
+    title: 'Custom Rabbit & Polyclonal Antibody Production India',
     description: 'High-yield rabbit polyclonal production, peptide conjugation, and affinity chromatography in Bangalore.',
     images: ['https://lifesciences.smdmedicare.in/images/biotech_chromatography.webp'],
   },
@@ -68,7 +68,7 @@ const serviceSchema = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Express 45-Day Rabbit Polyclonal Protocol',
+              name: 'Rapid Feasibility Rabbit Polyclonal Protocol',
               description: 'Accelerated 4-injection schedule with interim bleed titer check for rapid prototype assay screening.',
             },
           },
@@ -76,7 +76,7 @@ const serviceSchema = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Standard 70-Day Comprehensive Rabbit Protocol',
+              name: 'Standard Comprehensive Rabbit Polyclonal Protocol',
               description: 'Full affinity maturation protocol with 2 production bleeds + terminal bleed yielding 20-50 mL antiserum or 10-50 mg affinity-purified IgG.',
             },
           },
@@ -158,20 +158,20 @@ const serviceSchema = {
 
 const PROTOCOLS = [
   {
-    name: 'Express 45-Day Rabbit Protocol',
+    name: 'Rapid Feasibility Rabbit Protocol',
     badge: 'Rapid Assay Prototyping',
-    timeline: '45 Days',
+    timeline: 'Shorter immunization schedule',
     idealFor: 'Proof-of-concept lateral flow strip testing and fast screening of candidate targets.',
     injections: '4 Boosters (Days 0, 14, 21, 28)',
-    deliverables: 'Pre-immune serum (2 mL), 15–25 mL high-titer antiserum, ELISA titer report (>= 1:64,000 to 1:128,000)'
+    deliverables: 'Pre-immune serum (2 mL), 15–25 mL high-titer antiserum, ELISA titer report'
   },
   {
-    name: 'Standard 70-Day Comprehensive Protocol',
+    name: 'Standard Comprehensive Protocol',
     badge: 'Industry Benchmark & Highest Yield',
-    timeline: '70 Days',
+    timeline: '70 – 100 days typical',
     idealFor: 'Commercial IVD test manufacturing, high-sensitivity ELISA kits, and validated diagnostic control lines.',
     injections: '5 Boosters (Days 0, 14, 28, 42, 56)',
-    deliverables: 'Pre-immune serum (5 mL), 2 production bleeds + terminal bleed (25–50 mL antiserum), or 10–50 mg affinity-purified IgG'
+    deliverables: 'Pre-immune serum (5 mL), 2 production bleeds + terminal bleed (25–50 mL antiserum), or 10–50 mg affinity-purified IgG, guaranteed ELISA titer ≥ 1:256,000'
   }
 ];
 
@@ -223,7 +223,7 @@ export default function CustomPolyclonalServicePage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-6">
               <i className="fa-solid fa-dna"></i>
-              <span>Rabbit &amp; Rodent Host Protocols &bull; ELISA Titer &ge; 1:128,000</span>
+              <span>Rabbit &amp; Rodent Host Protocols &bull; Guaranteed ELISA Titer &ge; 1:256,000</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
@@ -260,11 +260,11 @@ export default function CustomPolyclonalServicePage() {
           {/* Quick Metrics Banner */}
           <div className="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">45 – 70 Days</div>
-              <div className="text-xs text-slate-400 mt-1">Express &amp; Standard protocols</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">70 – 100 Days</div>
+              <div className="text-xs text-slate-400 mt-1">Typical delivery, project-dependent</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-white">&ge; 1:128,000</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-white">&ge; 1:256,000</div>
               <div className="text-xs text-slate-400 mt-1">Guaranteed ELISA serum titer</div>
             </div>
             <div>
@@ -335,7 +335,7 @@ export default function CustomPolyclonalServicePage() {
                   Choose Your Polyclonal Immunization Protocol
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                  Select between fast-turnaround screening or deep affinity maturation based on your assay development timeline.
+                  Choose a faster feasibility schedule or full affinity maturation. Total delivery is typically 70–100 days, depending on the antigen and deliverables.
                 </p>
               </div>
 

@@ -1,20 +1,21 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { FEATURED_INSIGHTS } from '@/data/navInsights';
 
 export default function BiotechFooter() {
   return (
     <footer className="bg-[#0b0f19] text-slate-300 pt-12 pb-24 lg:pb-12 border-t border-slate-800 font-sans">
-      <div className="max-w-[1400px] mx-auto px-5 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-10 md:mb-12">
+      <div className="max-w-[1400px] mx-auto px-5 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10 mb-10 md:mb-12">
         
         {/* Col 1: Biotech Branding */}
         <div className="flex flex-col" data-nosnippet>
           <div className="flex items-center gap-3 mb-4">
             <Image 
-              src="/images/img_68ae826eb6cc47.12112340_logo.webp" 
+              src="/images/smd-lifesciences-logo.webp" 
               alt="SMD Life Sciences" 
               width={121} 
               height={69} 
-              className="h-[46px] w-auto bg-white p-1.5 rounded-lg object-contain shadow-xs" 
+              className="h-[60px] w-auto bg-white p-1.5 rounded-lg object-contain shadow-xs" 
             />
             <div>
               <span className="text-white font-extrabold text-[15px] tracking-tight block leading-tight">SMD LIFE SCIENCES</span>
@@ -65,7 +66,7 @@ export default function BiotechFooter() {
             </li>
             <li>
               <Link href="/services/custom-polyclonal-antibody-production" className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-2">
-                <i className="fas fa-angle-right text-[0.7em]"></i> Custom Rabbit Polyclonal (45-Day Express)
+                <i className="fas fa-angle-right text-[0.7em]"></i> Custom Rabbit Polyclonal Antibody Production
               </Link>
             </li>
             <li>
@@ -125,7 +126,28 @@ export default function BiotechFooter() {
           </ul>
         </div>
 
-        {/* Col 4: Scientific Coordination Desk */}
+        {/* Col 4: Technical Insights (site-wide links to top whitepapers) */}
+        <div className="flex flex-col">
+          <h3 className="text-white text-base font-bold mb-4 tracking-wide flex items-center gap-2">
+            <i className="fas fa-book-medical text-orange-400 text-xs"></i> Technical Insights
+          </h3>
+          <ul className="flex flex-col gap-2.5 text-xs sm:text-sm">
+            {FEATURED_INSIGHTS.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/insights/${item.slug}`} className="text-slate-400 hover:text-orange-400 transition-colors flex items-center gap-2">
+                  <i className="fas fa-angle-right text-[0.7em]"></i> {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/insights" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors flex items-center gap-2">
+                <i className="fas fa-angle-right text-[0.7em]"></i> All Whitepapers &amp; SOPs
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Col 5: Scientific Coordination Desk */}
         <div className="flex flex-col">
           <h3 className="text-white text-base font-bold mb-4 tracking-wide flex items-center gap-2">
             <i className="fas fa-headset text-orange-400 text-xs"></i> Scientific Desk

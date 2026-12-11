@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { STATIC_INSIGHTS } from '@/data/insights';
 
@@ -162,11 +163,10 @@ export default function BiotechInsightsPage() {
 
                 {art.blog_image && (
                   <div className="h-48 w-full overflow-hidden bg-slate-100">
-                    <img 
+                    <Image 
                       src={art.blog_image.startsWith('http') || art.blog_image.startsWith('/') ? art.blog_image : `/backend-media/${art.blog_image}`} 
                       alt={art.title} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width={1376} height={768} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
                   </div>
                 )}
                 <div className="p-6 flex-1 flex flex-col justify-between">

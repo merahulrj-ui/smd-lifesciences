@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
@@ -202,11 +203,10 @@ export default function BiotechServicesPage() {
             {/* Right Side Visual Showcase */}
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 group bg-slate-100">
-                <img 
+                <Image 
                   src="/images/biotech_cleanroom_hero.webp" 
                   alt="SMD Life Sciences Custom CDMO Lab" 
-                  className="w-full h-[360px] sm:h-[400px] object-cover group-hover:scale-102 transition-transform duration-500"
-                />
+                  className="w-full h-[360px] sm:h-[400px] object-cover group-hover:scale-102 transition-transform duration-500" width={1376} height={768} sizes="(min-width: 1024px) 50vw, 100vw" priority />
                 <div className="absolute bottom-4 left-4 right-4 bg-slate-900/95 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-700 text-white">
                   <div className="text-xs font-bold text-orange-400 flex items-center justify-between mb-1">
                     <span>CDMO Phase Validation Pipeline</span>
@@ -284,7 +284,7 @@ export default function BiotechServicesPage() {
                   <span className="text-[11px] font-bold text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-md">
                     Murine Hybridoma Pipeline
                   </span>
-                  <span className="text-xs font-semibold text-slate-500">12–16 Weeks</span>
+                  <span className="text-xs font-semibold text-slate-500">120–180 Days</span>
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors mb-2">
                   Custom Monoclonal Antibody (mAb) Development &rarr;
@@ -308,13 +308,13 @@ export default function BiotechServicesPage() {
                   <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
                     Rabbit &amp; Rodent Protocols
                   </span>
-                  <span className="text-xs font-semibold text-slate-500">45–70 Days</span>
+                  <span className="text-xs font-semibold text-slate-500">70–100 Days</span>
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2">
                   Custom Polyclonal Antibody (pAb) Production &rarr;
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Express 45-day &amp; standard 70-day protocols, KLH carrier peptide conjugation, lateral flow control line antibodies, and antigen-affinity purification.
+                  Guaranteed ELISA titer &ge; 1:256,000, KLH carrier peptide conjugation, lateral flow control line antibodies, and antigen-affinity purification.
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-600">
@@ -369,7 +369,7 @@ export default function BiotechServicesPage() {
               </h2>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-[#064e3b] border border-emerald-200/60 text-xs font-semibold self-start md:self-auto">
-              <i className="fas fa-clock text-emerald-600"></i> Turnaround: 14–16 Weeks
+              <i className="fas fa-clock text-emerald-600"></i> Typical delivery: 120–180 Days
             </span>
           </div>
 
@@ -380,11 +380,10 @@ export default function BiotechServicesPage() {
           {/* Visual Showcase for Hybridoma Screening */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-center bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200">
             <div className="lg:col-span-5 rounded-xl overflow-hidden shadow-sm">
-              <img
+              <Image
                 src="/images/biotech_microplate_assay.webp"
                 alt="Scientist conducting hybridoma microplate ELISA screening in biosafety cabinet"
-                className="w-full h-44 sm:h-48 object-cover"
-              />
+                className="w-full h-44 sm:h-48 object-cover" width={1376} height={768} sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
             <div className="lg:col-span-7 space-y-2">
               <span className="text-[11px] font-bold text-[#064e3b] uppercase tracking-wider block">
@@ -408,7 +407,7 @@ export default function BiotechServicesPage() {
                   01
                 </span>
                 <span className="text-[10px] font-mono font-bold text-[#064e3b] bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-                  Weeks 1–6
+                  Phase 1
                 </span>
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1.5">Target Immunization</h3>
@@ -427,7 +426,7 @@ export default function BiotechServicesPage() {
                   02
                 </span>
                 <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-                  Weeks 7–10
+                  Phase 2
                 </span>
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1.5">Fusion &amp; Subcloning</h3>
@@ -446,7 +445,7 @@ export default function BiotechServicesPage() {
                   03
                 </span>
                 <span className="text-[10px] font-mono font-bold text-teal-800 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-full">
-                  Weeks 11–13
+                  Phase 3
                 </span>
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1.5">Epitope Pairing</h3>
@@ -465,7 +464,7 @@ export default function BiotechServicesPage() {
                   04
                 </span>
                 <span className="text-[10px] font-mono font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-full">
-                  Weeks 14+
+                  Phase 4
                 </span>
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1.5">Bioreactor Scale-up</h3>
@@ -528,11 +527,10 @@ export default function BiotechServicesPage() {
           {/* Visual Showcase for Protein Expression & FPLC */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-center bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200">
             <div className="lg:col-span-5 rounded-xl overflow-hidden shadow-sm">
-              <img
+              <Image
                 src="/images/biotech_chromatography.webp"
                 alt="ÄKTA Avant FPLC Preparative Chromatography System"
-                className="w-full h-44 sm:h-48 object-cover"
-              />
+                className="w-full h-44 sm:h-48 object-cover" width={1376} height={768} sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
             <div className="lg:col-span-7 space-y-2">
               <span className="text-[11px] font-bold text-[#064e3b] uppercase tracking-wider block">
@@ -638,11 +636,10 @@ export default function BiotechServicesPage() {
           {/* Visual Showcase for Lateral Flow */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-center bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200">
             <div className="lg:col-span-5 rounded-xl overflow-hidden shadow-sm">
-              <img
+              <Image
                 src="/images/biotech_lateral_flow.webp"
                 alt="Lateral flow test cassette dispensing and colloidal gold conjugation validation"
-                className="w-full h-44 sm:h-48 object-cover"
-              />
+                className="w-full h-44 sm:h-48 object-cover" width={1376} height={768} sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
             <div className="lg:col-span-7 space-y-2">
               <span className="text-[11px] font-bold text-[#064e3b] uppercase tracking-wider block">

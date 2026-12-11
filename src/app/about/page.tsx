@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -130,11 +131,10 @@ export default function AboutPage() {
             {/* Right Facility Card with Real Photo */}
             <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg flex flex-col">
               <div className="relative h-56 w-full overflow-hidden bg-slate-100">
-                <img
+                <Image
                   src="/images/biotech_bioreactors.webp"
                   alt="Bangalore Electronic City Biomanufacturing Suites"
-                  className="w-full h-full object-cover"
-                />
+                  className="w-full h-full object-cover" width={1376} height={768} sizes="(min-width: 1024px) 50vw, 100vw" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 left-4 right-4 text-white">
                   <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider block">

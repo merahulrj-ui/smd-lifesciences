@@ -16,7 +16,7 @@ export default function CustomServiceRFQForm() {
     host: 'Mouse Hybridoma',
     application: 'Lateral Flow Rapid Test',
     quantity: '2–10 mg Pilot Validation',
-    timeline: 'Standard (12–16 Weeks)',
+    timeline: 'Standard (as per project plan)',
     project_notes: '',
     _anti_bot_trap: '',
   });
@@ -362,8 +362,8 @@ export default function CustomServiceRFQForm() {
                 onChange={handleChange}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none bg-white transition-colors appearance-none cursor-pointer"
               >
-                <option value="Express (9–10 Weeks)">Express Fast-Track (9 – 10 Weeks)</option>
-                <option value="Standard (12–16 Weeks)">Standard 4-Phase (12 – 16 Weeks)</option>
+                <option value="Urgent (discuss fastest option)">Urgent: discuss the fastest option</option>
+                <option value="Standard (as per project plan)">Standard: as per project plan</option>
                 <option value="Flexible / Pipeline Planning">Flexible / Annual R&amp;D Pipeline</option>
               </select>
               <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">

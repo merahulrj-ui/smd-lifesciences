@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { BIOTECH_PRODUCTS } from '@/data/products';
 import { STATIC_INSIGHTS } from '@/data/insights';
@@ -219,11 +220,10 @@ export default function BiotechProductsPage() {
                 <div>
                   {blog.blog_image && (
                     <div className="h-44 overflow-hidden bg-slate-100 border-b border-slate-100">
-                      <img
+                      <Image
                         src={blog.blog_image}
                         alt={blog.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width={1376} height={768} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
                     </div>
                   )}
                   <div className="p-5">

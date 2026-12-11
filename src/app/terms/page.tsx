@@ -92,7 +92,7 @@ export default function TermsPage() {
               Custom monoclonal and polyclonal antibody development contracts are governed by milestone-based execution:
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-600">
-              <li><strong>Phase I Acceptance:</strong> Immunization proceeds until serum antibody titers reach agreed specifications (&ge; 1:128,000 for ELISA).</li>
+              <li><strong>Phase I Acceptance:</strong> Immunization proceeds until serum antibody titers reach agreed specifications (&ge; 1:256,000 for ELISA).</li>
               <li><strong>Phase II Screening:</strong> Hybridoma fusions are screened with client-supplied test matrices or standard ELISA/WB.</li>
               <li><strong>Deliverables Release:</strong> Final purified antibodies and cryopreserved clones are shipped upon final milestone sign-off.</li>
             </ol>

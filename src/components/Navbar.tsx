@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useUI } from '@/context/UIContext';
+import { FEATURED_INSIGHTS } from '@/data/navInsights';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -23,7 +24,7 @@ export default function Navbar() {
   };
 
   const getNavLinkClass = (active: boolean) =>
-    `relative text-[0.95rem] font-medium px-3.5 py-2 transition-colors whitespace-nowrap ${
+    `relative text-[0.95rem] font-medium px-2.5 2xl:px-3.5 py-2 transition-colors whitespace-nowrap ${
       active 
         ? 'text-blue-600 after:absolute after:bottom-[-6px] after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-blue-600 after:rounded-full font-bold' 
         : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-lg'
@@ -50,18 +51,18 @@ export default function Navbar() {
         <div className="flex items-center shrink-0" data-nosnippet>
           <Link href="/">
             <Image 
-              src="/images/img_68ae826eb6cc47.12112340_logo.webp" 
+              src="/images/smd-lifesciences-logo.webp" 
               alt="SMD Life Sciences" 
               width={121} 
               height={69} 
-              className="h-[52px] w-auto transition-transform duration-300 md:hover:scale-[1.03]" 
+              className="h-[66px] w-auto transition-transform duration-300 md:hover:scale-[1.03]" 
               priority 
             />
           </Link>
         </div>
 
         {/* Center: Search Bar */}
-        <div className="hidden lg:flex flex-1 max-w-[420px] mx-8">
+        <div className="hidden lg:flex flex-1 min-w-0 max-w-[420px] mx-4 2xl:mx-8">
           <form 
             onSubmit={handleSearch} 
             className="flex items-center bg-slate-50 rounded-full py-1 pl-4 pr-1.5 border border-slate-300 transition-all duration-300 w-full hover:border-blue-400 focus-within:border-blue-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-100" 
@@ -85,7 +86,7 @@ export default function Navbar() {
         </div>
 
         {/* Center-Right: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
           <Link href="/" className={getNavLinkClass(pathname === '/')}>
             Home
           </Link>
@@ -101,16 +102,64 @@ export default function Navbar() {
           <Link href="/services" className={getNavLinkClass(pathname?.startsWith('/services'))}>
             CDMO Services
           </Link>
-          <Link href="/about" className={getNavLinkClass(pathname === '/about')}>
-            About
-          </Link>
-          <Link href="/contact" className={getNavLinkClass(pathname === '/contact')}>
-            Contact
-          </Link>
+
+          {/* Insights dropdown: links are always in the DOM (crawlable); shown on hover or keyboard focus */}
+          <div className="relative group">
+            <Link
+              href="/insights"
+              aria-haspopup="true"
+              className={`${getNavLinkClass(pathname?.startsWith('/insights'))} inline-flex items-center gap-1.5`}
+            >
+              Insights
+              <i className="fas fa-chevron-down text-[0.6rem] opacity-60 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"></i>
+            </Link>
+            <div className="absolute right-0 top-full pt-3 w-[320px] invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              <div className="bg-white rounded-xl border border-slate-200 shadow-xl p-2">
+                <p className="px-3 pt-2 pb-1.5 text-[0.7rem] font-bold uppercase tracking-wider text-slate-400">Popular whitepapers</p>
+                {FEATURED_INSIGHTS.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/insights/${item.slug}`}
+                    className="block px-3 py-2 rounded-lg text-[0.9rem] text-slate-700 hover:bg-blue-50 hover:text-blue-700 focus:bg-blue-50 focus:text-blue-700 outline-none"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <Link
+                  href="/insights"
+                  className="mt-1 flex items-center justify-between px-3 py-2.5 rounded-lg border-t border-slate-100 text-[0.9rem] font-semibold text-blue-600 hover:bg-blue-50 focus:bg-blue-50 outline-none"
+                >
+                  View all whitepapers <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Company dropdown: About + Contact folded in to keep header width unchanged */}
+          <div className="relative group">
+            <Link
+              href="/about"
+              aria-haspopup="true"
+              className={`${getNavLinkClass(pathname === '/about' || pathname === '/contact')} inline-flex items-center gap-1.5`}
+            >
+              Company
+              <i className="fas fa-chevron-down text-[0.6rem] opacity-60 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"></i>
+            </Link>
+            <div className="absolute right-0 top-full pt-3 w-[200px] invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              <div className="bg-white rounded-xl border border-slate-200 shadow-xl p-2">
+                <Link href="/about" className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[0.9rem] text-slate-700 hover:bg-blue-50 hover:text-blue-700 focus:bg-blue-50 focus:text-blue-700 outline-none">
+                  <i className="fas fa-building w-4 text-center text-blue-600" aria-hidden="true"></i> About Us
+                </Link>
+                <Link href="/contact" className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[0.9rem] text-slate-700 hover:bg-blue-50 hover:text-blue-700 focus:bg-blue-50 focus:text-blue-700 outline-none">
+                  <i className="fas fa-headset w-4 text-center text-blue-600" aria-hidden="true"></i> Contact
+                </Link>
+              </div>
+            </div>
+          </div>
         </nav>
 
         {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center lg:hidden ml-4 shrink-0">
+        <div className="flex items-center xl:hidden ml-4 shrink-0">
           <button 
             onClick={() => setMobileDrawerOpen(true)}
             className="text-slate-700 hover:text-blue-600 p-2 text-2xl cursor-pointer transition-colors flex items-center justify-center"

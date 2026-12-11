@@ -56,11 +56,11 @@ export default function MobileDrawer() {
         <div className="flex items-center justify-between p-5 border-b border-slate-200" data-nosnippet>
           <Link href="/" onClick={closeDrawer}>
             <Image 
-              src="/images/img_68ae826eb6cc47.12112340_logo.webp" 
+              src="/images/smd-lifesciences-logo.webp" 
               alt="SMD Life Sciences" 
               width={121} 
               height={69} 
-              className="h-[42px] w-auto object-contain" 
+              className="h-[54px] w-auto object-contain" 
             />
           </Link>
           <button 
@@ -122,9 +122,20 @@ export default function MobileDrawer() {
             </li>
 
             <li>
-              <Link 
-                href="/services" 
-                onClick={closeDrawer} 
+              <Link
+                href="/recombinant-antigens"
+                onClick={closeDrawer}
+                className={getDrawerLinkClass(pathname?.startsWith('/recombinant-antigens'))}
+              >
+                <i className="fas fa-dna w-5 text-center text-blue-600"></i>
+                <span>Recombinant Antigens</span>
+              </Link>
+            </li>
+
+            <li>
+              <Link
+                href="/services"
+                onClick={closeDrawer}
                 className={getDrawerLinkClass(pathname?.startsWith('/services'))}
               >
                 <i className="fas fa-microscope w-5 text-center text-blue-600"></i>
@@ -144,8 +155,19 @@ export default function MobileDrawer() {
             </li>
 
             <li>
-              <Link 
-                href="/about" 
+              <Link
+                href="/insights"
+                onClick={closeDrawer}
+                className={getDrawerLinkClass(pathname?.startsWith('/insights'))}
+              >
+                <i className="fas fa-book-medical w-5 text-center text-blue-600"></i>
+                <span>Insights &amp; Whitepapers</span>
+              </Link>
+            </li>
+
+            <li>
+              <Link
+                href="/about"
                 onClick={closeDrawer} 
                 className={getDrawerLinkClass(pathname === '/about')}
               >

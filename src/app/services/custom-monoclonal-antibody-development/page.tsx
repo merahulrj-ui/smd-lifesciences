@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Custom Monoclonal Antibody Development India | SMD',
-    description: '4-Phase milestone-based hybridoma monoclonal antibody generation with guaranteed titer (>= 1:128,000), 2-5 validated clones, and 100% client IP in Bangalore.',
+    description: '4-Phase milestone-based hybridoma monoclonal antibody generation with guaranteed titer (>= 1:256,000), 2-5 validated clones, and 100% client IP in Bangalore.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-monoclonal-antibody-development',
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
@@ -69,7 +69,7 @@ const serviceSchema = {
             itemOffered: {
               '@type': 'Service',
               name: 'Phase 1: Antigen Immunization & Titer Verification',
-              description: 'Balb/c mouse immunization with guaranteed ELISA titer >= 1:128,000 before proceeding to fusion.',
+              description: 'Balb/c mouse immunization with guaranteed ELISA titer >= 1:256,000 before proceeding to fusion.',
             },
           },
           {
@@ -132,7 +132,7 @@ const serviceSchema = {
           name: 'What is the typical turnaround time for custom monoclonal antibody development?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The complete 4-phase hybridoma monoclonal antibody development protocol typically takes 12 to 16 weeks. Fast-track express immunization protocols can yield primary fusion candidates in as early as 9 to 10 weeks.',
+            text: 'The complete 4-phase hybridoma monoclonal antibody development project typically takes 120 to 180 days. The exact timeline depends on the antigen, the number of clones required and the screening criteria, and is confirmed in your project proposal.',
           },
         },
         {
@@ -156,7 +156,7 @@ const serviceSchema = {
           name: 'What happens if the mouse serum titer is insufficient at Phase 1?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We guarantee an ELISA titer of at least 1:128,000 against the target antigen before proceeding to cell fusion. If the titer does not meet benchmark criteria, booster regimens are extended or the project is halted with zero financial liability for subsequent unperformed phases.',
+            text: 'We guarantee an ELISA titer of at least 1:256,000 against the target antigen before proceeding to cell fusion. If the titer does not meet benchmark criteria, booster regimens are extended or the project is halted with zero financial liability for subsequent unperformed phases.',
           },
         },
         {
@@ -200,8 +200,7 @@ const PHASES = [
   {
     phase: 'Phase 01',
     title: 'Antigen Preparation & Immunization',
-    timeline: 'Weeks 1 – 6',
-    deliverables: 'Pre-immune serum, post-booster titration curve, and ELISA titer certificate (>= 1:128,000)',
+    deliverables: 'Pre-immune serum, post-booster titration curve, and ELISA titer certificate (>= 1:256,000)',
     steps: [
       'Antigen design, peptide synthesis with KLH carrier coupling, or recombinant antigen validation',
       'Immunization cohort of 5 Balb/c mice using optimized adjuvant formulations',
@@ -213,7 +212,6 @@ const PHASES = [
   {
     phase: 'Phase 02',
     title: 'Splenic Fusion & High-Throughput Screening',
-    timeline: 'Weeks 7 – 9',
     deliverables: 'Primary screening data, competitive ELISA inhibition data, and positive fusion master wells',
     steps: [
       'Electrofusion / PEG-mediated fusion of splenocytes with Sp2/0-Ag14 non-secreting myeloma cells',
@@ -226,7 +224,6 @@ const PHASES = [
   {
     phase: 'Phase 03',
     title: 'Single-Cell Subcloning & Master Banking',
-    timeline: 'Weeks 10 – 12',
     deliverables: '2–5 stable monoclonal hybridoma clones, cryovials stored in liquid nitrogen, mycoplasma certificate',
     steps: [
       'Serial limiting dilution (2–3 rounds) to establish >99.9% clonal purity',
@@ -239,7 +236,6 @@ const PHASES = [
   {
     phase: 'Phase 04',
     title: 'Pilot In-Vitro Production & Protein A/G Purification',
-    timeline: 'Weeks 13 – 15',
     deliverables: '2 to 10 mg purified mAb, SDS-PAGE purity report (>95%), and final project technical dossier',
     steps: [
       'In-vitro suspension culture in serum-free / low-IgG media (roller bottles or bioreactors)',
@@ -259,7 +255,7 @@ const COMPARISONS = [
   },
   {
     feature: 'Serum Titer Milestone Guarantee',
-    smd: 'Guaranteed ELISA titer >= 1:128,000 before proceeding to fusion stage',
+    smd: 'Guaranteed ELISA titer >= 1:256,000 before proceeding to fusion stage',
     others: 'Proceed blindly to fusion regardless of immune response quality',
   },
   {
@@ -344,7 +340,7 @@ export default function CustomMonoclonalServicePage() {
               <div className="text-xs text-slate-400 mt-1">Milestone payment structure</div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-white">&ge; 1:128,000</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-white">&ge; 1:256,000</div>
               <div className="text-xs text-slate-400 mt-1">Guaranteed ELISA serum titer</div>
             </div>
             <div>
@@ -422,9 +418,6 @@ export default function CustomMonoclonalServicePage() {
                           {phase.title}
                         </h3>
                       </div>
-                      <span className="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-                        ⏱️ {phase.timeline}
-                      </span>
                     </div>
 
                     <div className="space-y-2 mb-5">
@@ -553,10 +546,10 @@ export default function CustomMonoclonalServicePage() {
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
                   <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
                     <i className="fa-solid fa-clock text-orange-600"></i>
-                    4. Standard vs Express Immunization
+                    4. Project Timeline
                   </div>
                   <p className="text-slate-600 leading-relaxed">
-                    Standard 4-phase murine protocols run 12–16 weeks to maximize affinity maturation; express adjuvants compress early immunization schedules to 9–10 weeks for urgent R&amp;D launches.
+                    A complete 4-phase murine project typically runs 120–180 days. Faster immunization schedules can be discussed for urgent R&amp;D programs; the final timeline depends on the antigen and screening criteria.
                   </p>
                 </div>
               </div>
@@ -576,7 +569,7 @@ export default function CustomMonoclonalServicePage() {
                     <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
                   </summary>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
-                    The complete 4-phase hybridoma monoclonal antibody development protocol typically takes 12 to 16 weeks. Fast-track express immunization protocols can yield primary fusion candidates in as early as 9 to 10 weeks.
+                    The complete 4-phase hybridoma monoclonal antibody development project typically takes 120 to 180 days. The exact timeline depends on the antigen, the number of clones required and the screening criteria, and is confirmed in your project proposal.
                   </p>
                 </details>
 
@@ -606,7 +599,7 @@ export default function CustomMonoclonalServicePage() {
                     <i className="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
                   </summary>
                   <p className="mt-2 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
-                    We guarantee an ELISA titer of at least 1:128,000 against the target antigen before proceeding to cell fusion. If the titer does not meet benchmark criteria, booster regimens are extended or the project is halted with zero financial liability for subsequent unperformed phases.
+                    We guarantee an ELISA titer of at least 1:256,000 against the target antigen before proceeding to cell fusion. If the titer does not meet benchmark criteria, booster regimens are extended or the project is halted with zero financial liability for subsequent unperformed phases.
                   </p>
                 </details>
 

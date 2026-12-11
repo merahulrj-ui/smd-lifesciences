@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { BIOTECH_PRODUCTS } from '@/data/products';
 import { getStaticInsightBySlug, STATIC_INSIGHTS } from '@/data/insights';
 import { LEGACY_INSIGHT_REDIRECTS } from '@/data/legacyRedirects';
+import { INSIGHT_SEO } from '@/data/insightSeo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Scientific Insight' };
   }
 
-  const rawDesc = (art.excerpt || `Technical whitepaper: ${art.title}. Protocols & validation for IVD manufacturers.`).replace(/\s+/g, ' ').trim();
+  const seo = INSIGHT_SEO[cleanSlug];
+  const rawDesc = (seo?.description || art.excerpt || `Technical whitepaper: ${art.title}. Protocols & validation for IVD manufacturers.`).replace(/\s+/g, ' ').trim();
   const desc = rawDesc.length <= 156 ? rawDesc : rawDesc.slice(0, 153).replace(/\s+\S*$/, '') + '...';
 
   const cleanTitle = art.title
@@ -31,14 +34,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shortCore = cleanTitle.split(/[:|—–]/)[0].trim();
   const stripTrailingStop = (s: string) =>
     s.replace(/\s+(?:and|or|in|on|at|of|for|to|with|&|from|vs\.?|the|a|an|&amp;)$/i, '').trim();
-  let baseTitle = shortCore.length <= 48 ? shortCore : stripTrailingStop(shortCore.slice(0, 48).replace(/\s+\S*$/, ''));
-  baseTitle = stripTrailingStop(baseTitle);
-  const fullTitle = `${baseTitle} | SMD Life Sciences`;
-  const pageTitle = fullTitle.length <= 60 ? fullTitle : `${baseTitle} | SMD Guide`;
+
+  // Prefer a hand-written title; otherwise keep as much of the topic as fits in 60 chars,
+  // adding the brand only when there is room (keywords matter more than the brand for CTR).
+  let pageTitle: string;
+  if (seo?.title) {
+    pageTitle = seo.title;
+  } else if (`${shortCore} | SMD Life Sciences`.length <= 60) {
+    pageTitle = `${shortCore} | SMD Life Sciences`;
+  } else if (shortCore.length <= 60) {
+    pageTitle = shortCore;
+  } else {
+    pageTitle = stripTrailingStop(shortCore.slice(0, 60).replace(/\s+\S*$/, ''));
+  }
 
   return {
     title: {
-      absolute: pageTitle.length <= 60 ? pageTitle : pageTitle.slice(0, 57).replace(/\s+\S*$/, '') + '...',
+      absolute: pageTitle,
     },
     description: desc,
     alternates: {
@@ -199,7 +211,7 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
           if (section.type === 'image') {
             return (
               <div key={idx} className="my-6 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
-                <img src={section.url} alt={section.caption || 'Scientific figure'} className="w-full h-auto object-contain" />
+                <img loading="lazy" decoding="async" src={section.url} alt={section.caption || 'Scientific figure'} className="w-full h-auto object-contain" />
                 {section.caption && <p className="text-xs text-center text-slate-500 py-2 italic">{section.caption}</p>}
               </div>
             );
@@ -214,7 +226,16 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
         });
       }
     } catch (e) {
-      // plain HTML
+      // not JSON: markdown or pre-built HTML
+    }
+    // Restored whitepapers ship pre-built HTML; running them through the markdown parser would mangle them.
+    if (article.content.trim().startsWith('<')) {
+      return (
+        <div
+          className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-base overflow-x-auto"
+          dangerouslySetInnerHTML={{ __html: article.content }}
+        />
+      );
     }
     const htmlContent = parseMarkdownToHtml(article.content);
     return (
@@ -324,11 +345,10 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
 
             {article.blog_image && (
               <div className="mb-8 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
-                <img 
+                <Image 
                   src={article.blog_image.startsWith('http') || article.blog_image.startsWith('/') ? article.blog_image : `/backend-media/${article.blog_image}`} 
                   alt={article.title} 
-                  className="w-full h-auto object-cover max-h-[440px]"
-                />
+                  className="w-full h-auto object-cover max-h-[440px]" width={1376} height={768} sizes="(min-width: 1024px) 66vw, 100vw" priority />
               </div>
             )}
 
@@ -606,11 +626,10 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
                   />
                   {item.blog_image && (
                     <div className="h-44 overflow-hidden bg-slate-100 border-b border-slate-100">
-                      <img
+                      <Image
                         src={item.blog_image}
                         alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width={1376} height={768} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
                     </div>
                   )}
                   <div className="p-5 flex-1 flex flex-col justify-between">

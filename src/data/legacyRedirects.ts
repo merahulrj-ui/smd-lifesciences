@@ -39,12 +39,16 @@ export const LEGACY_INSIGHT_REDIRECTS: Record<string, string> = {
   'biopharma-cdmo-selection-microbial-e-coli-vs-mammalian-cho-2026': '/diagnostic-cdmo',
   'epiontis-assay-validation-epigenetic-immune-cell-quantification': '/recombinant-antigens',
   'usp-71-sterility-testing-membrane-filtration-direct-inoculation-fa': '/diagnostic-cdmo',
-  'tangential-flow-filtration-tff-uf-df-transmembrane-pressure-flux-d': '/diagnostic-cdmo',
-  'tangential-flow-filtration-tff-uf-df-transmembrane-pressure-flux-decay-cip-protocol': '/diagnostic-cdmo',
-  'nitrocellulose-membrane-blocking-buffer-formulation-lateral-flow': '/insights/troubleshooting-high-background-noise-lateral-flow-assays',
-  'diagnostic-antibody-supplier-india-ivd-antibodies': '/ivd-raw-materials',
-  'recombinant-antigens-vs-native-proteins-ivd-manufacturing': '/recombinant-antigens',
+  'usp-71-sterility-testing-membrane-filtration-direct-inoculation-false-positive-investigation': '/diagnostic-cdmo',
+  'tangential-flow-filtration-tff-uf-df-transmembrane-pressure-flux-d': '/insights/tangential-flow-filtration-tff-uf-df-transmembrane-pressure-flux-decay-cip-protocol',
   'ffpe-tissue-dna-rna-extraction-deparaffinization-crosslinking-c-to': '/products',
+  'ffpe-tissue-dna-rna-extraction-deparaffinization-crosslinking-c-to-t-deamination-qc': '/products',
   'machine-learning-clinical-flow-cytometry-automated-gating-minimal-': '/services/custom-monoclonal-antibody-development',
+  'machine-learning-clinical-flow-cytometry-automated-gating-minimal-residual-disease-mrd': '/services/custom-monoclonal-antibody-development',
   'microneedle-interstitial-fluid-isf-biosensors-lactate-cortisol-dru': '/ivd-raw-materials',
+  'microneedle-interstitial-fluid-isf-biosensors-lactate-cortisol-drug-monitoring': '/ivd-raw-materials',
+
+  // Duplicated commercial service-page intent / no search demand (GSC review 2026-12-11)
+  'diagnostic-cdmo-india-contract-development-lateral-flow-elisa': '/diagnostic-cdmo',
+  'reducing-batch-to-batch-variation-lateral-flow-assays': '/recombinant-antigens',
 };
