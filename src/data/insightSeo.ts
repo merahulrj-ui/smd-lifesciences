@@ -5,9 +5,9 @@
  */
 export const INSIGHT_SEO: Record<string, { title: string; description?: string }> = {
   'custom-rabbit-polyclonal-antibody-production-protocol-guide': {
-    title: 'Rabbit Polyclonal Antibody Production Protocol & Guide',
+    title: 'Polyclonal Antibody Production Protocol: Step-by-Step Guide',
     description:
-      'Rabbit polyclonal antibody production protocol: immunization schedules, antigen-affinity purification and titer QC. Typical delivery 70-100 days.',
+      'Rabbit polyclonal antibody protocol: immunization schedule, test bleeds, affinity purification & ELISA titer ≥1:256,000. Typical turnaround 2-3 months.',
   },
   'custom-rabbit-monoclonal-antibody-production-india-guide': {
     title: 'Custom Rabbit Monoclonal Antibody Production in India',
