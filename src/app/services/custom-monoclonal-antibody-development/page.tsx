@@ -4,7 +4,7 @@ import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom Rabbit & Mouse Monoclonal Antibody Service India',
+    absolute: 'Custom Rabbit Monoclonal Antibody & Mouse mAb Service India',
   },
   description: 'Custom rabbit & mouse monoclonal antibody development in Bangalore: guaranteed titer ≥ 1:256,000, matched pairs for LFA & ELISA, 100% client IP.',
   keywords: [

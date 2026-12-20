@@ -10,9 +10,9 @@ export const INSIGHT_SEO: Record<string, { title: string; description?: string }
       'Rabbit polyclonal antibody protocol: immunization schedule, test bleeds, affinity purification & ELISA titer ≥1:256,000. Typical turnaround 2-3 months.',
   },
   'custom-rabbit-monoclonal-antibody-production-india-guide': {
-    title: 'Custom Rabbit Monoclonal Antibody Production in India',
+    title: 'Rabbit Monoclonal vs Mouse Hybridoma Antibodies Compared',
     description:
-      'When to choose custom rabbit monoclonal antibodies over mouse hybridomas: affinity, epitope coverage, QC and scale-up timelines. Get a project quote.',
+      'Rabbit monoclonal vs mouse hybridoma antibodies: affinity, epitope coverage, HAMA interference, 8-point QC and scale-up timelines for IVD assays.',
   },
   'elisa-assay-false-positives-heterophilic-antibodies-solution': {
     title: 'ELISA False Positives: Fixing HAMA & RF Interference',

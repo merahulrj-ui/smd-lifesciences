@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Custom Rabbit & Polyclonal Antibody Production India',
-    description: 'Guaranteed ELISA titer (>= 1:256,000) custom rabbit and mouse polyclonal antibody production with protein A and antigen-affinity purification in Bangalore. Typical delivery 70-100 days.',
+    description: 'Guaranteed ELISA titer (>= 1:256,000) custom rabbit and mouse polyclonal antibody production with protein A and antigen-affinity purification in Bangalore. Typical turnaround 2-3 months.',
     url: 'https://lifesciences.smdmedicare.in/services/custom-polyclonal-antibody-production',
     siteName: 'SMD Life Sciences',
     locale: 'en_IN',
@@ -168,7 +168,7 @@ const PROTOCOLS = [
   {
     name: 'Standard Comprehensive Protocol',
     badge: 'Industry Benchmark & Highest Yield',
-    timeline: '70 – 100 days typical',
+    timeline: '2 – 3 months typical',
     idealFor: 'Commercial IVD test manufacturing, high-sensitivity ELISA kits, and validated diagnostic control lines.',
     injections: '5 Boosters (Days 0, 14, 28, 42, 56)',
     deliverables: 'Pre-immune serum (5 mL), 2 production bleeds + terminal bleed (25–50 mL antiserum), or 10–50 mg affinity-purified IgG, guaranteed ELISA titer ≥ 1:256,000'
@@ -227,14 +227,14 @@ export default function CustomPolyclonalServicePage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Custom Polyclonal Antibody <br />
+              Custom Rabbit Polyclonal Antibody <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
                 Production &amp; Purification Services
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              Reliable, high-affinity polyclonal antibodies for lateral flow control lines, ELISA capture/detection, and immunohistochemistry. Manufactured in Bangalore under rigorous animal welfare and quality assurance protocols.
+              Custom rabbit antibody production from immunization to antigen-affinity purified IgG: reliable, high-affinity polyclonal antibodies for lateral flow control lines, ELISA capture/detection, and immunohistochemistry. Manufactured in Bangalore under rigorous animal welfare and quality assurance protocols.
             </p>
 
             <div className="flex flex-wrap gap-4 items-center">
@@ -260,7 +260,7 @@ export default function CustomPolyclonalServicePage() {
           {/* Quick Metrics Banner */}
           <div className="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">70 – 100 Days</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">2 – 3 Months</div>
               <div className="text-xs text-slate-400 mt-1">Typical delivery, project-dependent</div>
             </div>
             <div>
@@ -335,7 +335,7 @@ export default function CustomPolyclonalServicePage() {
                   Choose Your Polyclonal Immunization Protocol
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                  Choose a faster feasibility schedule or full affinity maturation. Total delivery is typically 70–100 days, depending on the antigen and deliverables.
+                  Choose a faster feasibility schedule or full affinity maturation. Total delivery is typically 2–3 months, depending on the antigen and deliverables.
                 </p>
               </div>
 

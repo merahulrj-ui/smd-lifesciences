@@ -397,6 +397,18 @@ export default function BiotechHomePage() {
                   View 4-Phase CDMO Workflow &rarr;
                 </Link>
               </div>
+
+              <p className="mt-5 text-sm text-slate-600">
+                Custom antibody services:{' '}
+                <Link href="/services/custom-polyclonal-antibody-production" className="font-semibold text-orange-700 hover:underline">
+                  custom rabbit polyclonal antibody production
+                </Link>{' '}
+                and{' '}
+                <Link href="/services/custom-monoclonal-antibody-development" className="font-semibold text-orange-700 hover:underline">
+                  custom rabbit &amp; mouse monoclonal antibody development
+                </Link>
+                .
+              </p>
             </div>
 
             {/* Right: Real Macro Photography */}
