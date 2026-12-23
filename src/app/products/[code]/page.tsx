@@ -211,54 +211,6 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
         manufacturer: {
           '@id': 'https://lifesciences.smdmedicare.in/#organization',
         },
-        offers: {
-          '@type': 'Offer',
-          url: `https://lifesciences.smdmedicare.in/products/${product.code}`,
-          priceCurrency: 'INR',
-          price: '2500',
-          priceValidUntil: '2027-12-31',
-          availability: 'https://schema.org/InStock',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: {
-            '@type': 'Organization',
-            name: 'SMD Life Sciences',
-          },
-          shippingDetails: {
-            '@type': 'OfferShippingDetails',
-            shippingRate: {
-              '@type': 'MonetaryAmount',
-              value: '0',
-              currency: 'INR',
-            },
-            shippingDestination: {
-              '@type': 'DefinedRegion',
-              addressCountry: 'IN',
-            },
-            deliveryTime: {
-              '@type': 'ShippingDeliveryTime',
-              handlingTime: {
-                '@type': 'QuantitativeValue',
-                minValue: 0,
-                maxValue: 1,
-                unitCode: 'DAY',
-              },
-              transitTime: {
-                '@type': 'QuantitativeValue',
-                minValue: 1,
-                maxValue: 3,
-                unitCode: 'DAY',
-              },
-            },
-          },
-          hasMerchantReturnPolicy: {
-            '@type': 'MerchantReturnPolicy',
-            applicableCountry: 'IN',
-            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-            merchantReturnDays: 14,
-            returnMethod: 'https://schema.org/ReturnByMail',
-            returnFees: 'https://schema.org/FreeReturn',
-          },
-        },
         additionalProperty: [
           {
             '@type': 'PropertyValue',
@@ -390,6 +342,14 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
               <p className="text-sm text-slate-600 leading-relaxed">
                 {product.description}
               </p>
+
+              {/* The enquiry desk sits below the full datasheet on small screens */}
+              <a
+                href="#request-sample"
+                className="lg:hidden mt-5 w-full py-3.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md"
+              >
+                Request Sample, CoA or Bulk Price
+              </a>
             </div>
 
             {/* Technical Specification Table */}
@@ -600,7 +560,7 @@ export default async function BiotechProductDetailPage({ params }: PageProps) {
           </div>
 
           {/* Right Action & RFQ Sidebar (1 Column) */}
-          <div className="space-y-6 lg:sticky lg:top-24 self-start">
+          <div id="request-sample" className="space-y-6 lg:sticky lg:top-24 self-start scroll-mt-24">
             
             <ProductInquiryDesk 
               product={product} 

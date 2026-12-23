@@ -6,6 +6,7 @@ import { BIOTECH_PRODUCTS } from '@/data/products';
 import { getStaticInsightBySlug, STATIC_INSIGHTS } from '@/data/insights';
 import { LEGACY_INSIGHT_REDIRECTS } from '@/data/legacyRedirects';
 import { INSIGHT_SEO } from '@/data/insightSeo';
+import { replaceMath } from '@/lib/mathHtml';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -82,7 +83,9 @@ export async function generateStaticParams() {
 function parseMarkdownToHtml(md: string): string {
   if (!md) return '';
 
-  let html = md;
+  // Formulas are parked as private-use tokens so the rules below cannot read "_", "*" or "|" in them.
+  const formulas: string[] = [];
+  let html = replaceMath(md, (math) => `\uE000${formulas.push(math) - 1}\uE001`);
 
   // 1. Tables: Parse markdown tables
   html = html.replace(/((?:^|\n)\|[^\n]+\|\r?\n\|[-:\s|]+\|\r?\n(?:\|[^\n]+\|\r?\n?)+)/g, (match) => {
@@ -151,7 +154,7 @@ function parseMarkdownToHtml(md: string): string {
     return `<p class="mb-4 text-slate-700 leading-relaxed text-base">${trimmed}</p>`;
   }).join('\n\n');
 
-  return html;
+  return html.replace(/\uE000(\d+)\uE001/g, (_, i) => formulas[Number(i)]);
 }
 
 export default async function BiotechInsightDetailPage({ params }: Props) {
@@ -233,7 +236,7 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
       return (
         <div
           className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-base overflow-x-auto"
-          dangerouslySetInnerHTML={{ __html: article.content }}
+          dangerouslySetInnerHTML={{ __html: replaceMath(article.content) }}
         />
       );
     }
@@ -495,8 +498,8 @@ export default async function BiotechInsightDetailPage({ params }: Props) {
                     <span className="text-[10px] text-slate-400">SEC-HPLC Purity</span>
                   </div>
                   <div>
-                    <span className="text-xs font-extrabold text-orange-400 block">ISO 13485</span>
-                    <span className="text-[10px] text-slate-400">Grade Facility</span>
+                    <span className="text-xs font-extrabold text-orange-400 block">Lot CoA</span>
+                    <span className="text-[10px] text-slate-400">Every Batch</span>
                   </div>
                   <div>
                     <span className="text-xs font-extrabold text-orange-400 block">100% IP</span>

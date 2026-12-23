@@ -162,7 +162,7 @@ const PROTOCOLS = [
     badge: 'Rapid Assay Prototyping',
     timeline: 'Shorter immunization schedule',
     idealFor: 'Proof-of-concept lateral flow strip testing and fast screening of candidate targets.',
-    injections: '4 Boosters (Days 0, 14, 21, 28)',
+    injections: 'Prime + 3 boosts (Days 0, 14, 28, 38); harvest ~Day 45',
     deliverables: 'Pre-immune serum (2 mL), 15–25 mL high-titer antiserum, ELISA titer report'
   },
   {
@@ -170,7 +170,7 @@ const PROTOCOLS = [
     badge: 'Industry Benchmark & Highest Yield',
     timeline: '2 – 3 months typical',
     idealFor: 'Commercial IVD test manufacturing, high-sensitivity ELISA kits, and validated diagnostic control lines.',
-    injections: '5 Boosters (Days 0, 14, 28, 42, 56)',
+    injections: 'Prime + 4 boosts (Days 0, 21, 35, 49, 63); terminal bleed Day 70',
     deliverables: 'Pre-immune serum (5 mL), 2 production bleeds + terminal bleed (25–50 mL antiserum), or 10–50 mg affinity-purified IgG, guaranteed ELISA titer ≥ 1:256,000'
   }
 ];

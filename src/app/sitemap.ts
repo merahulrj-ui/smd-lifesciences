@@ -5,7 +5,8 @@ import { STATIC_INSIGHTS } from '@/data/insights';
 export const revalidate = 43200;
 
 const BASE_URL = 'https://lifesciences.smdmedicare.in';
-const LAST_MODIFIED_CORE = new Date();
+// Bump when core or product pages actually change; a build-time date makes Google ignore lastmod.
+const LAST_MODIFIED_CORE = new Date('2026-12-22');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Core static routes

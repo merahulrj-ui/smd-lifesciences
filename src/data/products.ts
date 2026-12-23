@@ -989,9 +989,9 @@ export const BIOTECH_PRODUCTS: BiotechProduct[] = [
     "format": "Antibody Fragmentation",
     "host": "E. coli",
     "purity": "> 95% (SDS-PAGE)",
-    "applications": "F(ab\\",
+    "applications": "F(ab')2 fragment preparation",
     "form": "Lyophilized",
     "storage": "-20°C",
-    "description": "Specifically cleaves human IgG at a single specific site below the hinge region, generating clean F(ab\\"
+    "description": "Specifically cleaves human IgG at a single specific site below the hinge region, generating clean F(ab')2 and Fc fragments."
   }
 ];

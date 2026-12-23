@@ -271,7 +271,7 @@ export function getProductDeepInfo(product: BiotechProduct): ProductDeepInfo {
         analyticalSensitivity: '< 2 pg/mL (TRFIA / CLIA) and < 10 pg/mL (Colloidal Gold POCT)',
         clinicalSpecificity: '> 99.5% cross-reactivity screening against human serum proteins',
         lotToLotCv: '< 3.2% batch-to-batch variation across consecutive expression runs',
-        regulatoryStandard: 'CLSI EP17-A2 (Detection Limit) & ISO 13485:2016 Immunoassay Standard'
+        regulatoryStandard: 'CLSI EP17-A2 (Detection Limit) immunoassay standard'
       },
       faqs: [
         {
@@ -660,7 +660,7 @@ export function getProductDeepInfo(product: BiotechProduct): ProductDeepInfo {
         analyticalSensitivity: 'Instantaneous capture of mouse/chicken immunoglobulin detector conjugates with intense, uniform C-Line signal',
         clinicalSpecificity: '> 99.9% specific secondary binding with zero non-specific test line bridging',
         lotToLotCv: '< 2.8% batch-to-batch line optical density variation',
-        regulatoryStandard: 'ISO 13485:2016 Certified Diagnostic Control Line Reagent'
+        regulatoryStandard: 'Diagnostic control line reagent, lot CoA with every batch'
       },
       faqs: [
         {
@@ -728,7 +728,7 @@ export function getProductDeepInfo(product: BiotechProduct): ProductDeepInfo {
 
   // 17. Generic High-Performance Reagent (Fallback)
   return {
-    mechanism: `High-purity diagnostic-grade biological reagent manufactured under stringent ISO 13485:2016 cleanroom quality controls. Optimized for stoichiometric solid-phase immobilization and high-yield bioconjugation in diagnostic immunoassays and molecular workflows.`,
+    mechanism: `High-purity diagnostic-grade biological reagent manufactured under controlled cleanroom conditions. Optimized for stoichiometric solid-phase immobilization and high-yield bioconjugation in diagnostic immunoassays and molecular workflows.`,
     dispensingSop: {
       membraneCoating: `0.8 - 1.2 mg/mL in 10 mM Sodium Phosphate (pH 7.4). Dispense rate: 1.0 µL/cm on nitrocellulose.`,
       goldConjugation: `Adjust 40nm colloidal gold to pH 8.0 - 8.4 using 0.1M K2CO3. Conjugate at 8 - 10 µg protein/mL sol. Post-block with 0.5% BSA.`,
@@ -745,7 +745,7 @@ export function getProductDeepInfo(product: BiotechProduct): ProductDeepInfo {
       analyticalSensitivity: 'Sub-nanomolar affinity (KD < 1.0 nM) with linear calibration response',
       clinicalSpecificity: '> 99.0% cross-reactivity screening against human serum proteins',
       lotToLotCv: '< 4.5% batch-to-batch variation',
-      regulatoryStandard: 'ISO 13485:2016 Certified Biomanufacturing & CDSCO MDR 2017 Compliance'
+      regulatoryStandard: 'Bangalore biomanufacturing, lot CoA with every batch'
     },
     faqs: [
       {

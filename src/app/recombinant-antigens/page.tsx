@@ -5,7 +5,7 @@ import ProductsAutoCrawlHub from '@/components/ProductsAutoCrawlHub';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Bulk IVD Recombinant Antigens India | SMD Life Sciences',
+    absolute: 'Native & Recombinant Antigens Supplier India | Bulk IVD',
   },
   description: 'Bulk recombinant & native diagnostic antigens (>95% SEC-HPLC) for HIV-1/2, Syphilis, Dengue NS1, Malaria & Cytokines. Request 1mg–5mg samples & Lot CoA.',
   keywords: [
@@ -125,10 +125,10 @@ const FEATURED_ANTIGEN_CODES = [
   'PVBSP102', // HIV-2 Recombinant Antigen
   'PVBSP301', // Syphilis Tp15-Tp17-Tp47 Chimeric Antigen
   'PVBSP302', // Syphilis Tp47 Recombinant Antigen
-  'PVBSP701', // Dengue Virus NS1 Recombinant Antigen
-  'PVBSP702', // Dengue Envelope (E) Protein Antigen
-  'PVBSP501', // Malaria P. falciparum HRP-2 Antigen
-  'PVBSP502', // Malaria P. vivax LDH (pLDH) Antigen
+  'PVBSP801', // Dengue NS1 Recombinant Antigen (Coat)
+  'PVBSP501', // Malaria Pf-HRPII Control Antigen
+  'PVBSP601', // Malaria Pv-LDH Control Antigen
+  'PVBSP701', // Malaria Pan pLDH Control Antigen
   'PVBSP201', // HCV Chimeric Recombinant Antigen
   'PVBSP1401', // Cardiac Troponin I (cTnI) Antigen
   'PVBSP26',  // Human IL-6 Recombinant Protein (Cytokine)

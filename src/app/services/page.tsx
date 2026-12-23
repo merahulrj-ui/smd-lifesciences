@@ -5,9 +5,9 @@ import CustomServiceRFQForm from '@/components/CustomServiceRFQForm';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Custom Antibody Development & IVD CDMO | SMD Life Sciences',
+    absolute: 'Custom Antibody Generation & Development Services India',
   },
-  description: 'Bangalore CDMO for custom monoclonal & polyclonal antibody development, 40nm colloidal gold conjugation, HRP labelling & recombinant antigen production.',
+  description: 'Custom antibody generation in Bangalore: rabbit polyclonal, rabbit & mouse monoclonal, matched pairs and conjugation for IVD kits. Request a project quote.',
   keywords: [
     'custom monoclonal antibody development',
     'custom monoclonal antibody production service',
@@ -163,14 +163,14 @@ export default function BiotechServicesPage() {
               </div>
               
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-5">
-                Custom Monoclonal Antibody Development &amp;{' '}
+                Custom Antibody Generation &amp;{' '}
                 <span className="text-orange-600 underline decoration-orange-400/50 decoration-4 underline-offset-4">
-                  Bulk Production Services
+                  Development Services in India
                 </span>
               </h1>
               
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl">
-                Full-cycle custom monoclonal antibody development and industrial production for IVD test kit manufacturers and biopharma R&amp;D. Milestone-gated hybridoma generation, high-throughput matched-pair screening, VH/VL recombinant archiving, and ÄKTA FPLC purification from our Bangalore biomanufacturing facility.
+                Custom rabbit polyclonal and rabbit or mouse monoclonal antibody development, from antigen design to industrial production, for IVD test kit manufacturers and biopharma R&amp;D. Milestone-gated hybridoma generation, high-throughput matched-pair screening, VH/VL recombinant archiving, and ÄKTA FPLC purification from our Bangalore biomanufacturing facility.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 mb-8">

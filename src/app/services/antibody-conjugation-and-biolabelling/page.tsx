@@ -289,7 +289,7 @@ export default function AntibodyConjugationPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-6">
               <i className="fa-solid fa-atom"></i>
-              <span>ISO 13485 Reagent Quality &bull; 40nm Gold &bull; HRP &bull; Biotin &bull; Beads</span>
+              <span>Lot CoA on Every Batch &bull; 40nm Gold &bull; HRP &bull; Biotin &bull; Beads</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
@@ -582,7 +582,7 @@ export default function AntibodyConjugationPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <i className="fa-solid fa-shield-halved text-amber-400"></i>
-                  <span>ISO 13485 Reagent Quality &bull; Batch Lot CoA</span>
+                  <span>Batch Lot CoA with Every Shipment</span>
                 </div>
               </div>
             </div>
